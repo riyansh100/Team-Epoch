@@ -26,6 +26,8 @@ if calls:
         f.write(json.dumps({{"args": args, "user": user}}) + "\n")
 if mode == "limit":
     print(json.dumps({{"is_error": True, "result": "Claude usage limit reached. Your limit will reset at 5pm"}}))
+elif mode == "limit5h":
+    print(json.dumps({{"is_error": True, "result": "error: You've hit your 5-hour limit \u00b7 resets 12:10am (America/New_York) \u00b7 out of usage credits"}}))
 elif mode == "overloaded":
     print(json.dumps({{"is_error": True, "result": "API Error: 529 overloaded"}}))
 else:
@@ -74,7 +76,8 @@ def test_completion_cache_and_usage(fake, tmp_path):
     assert args[args.index("--effort") + 1] == "low" and "--no-session-persistence" in args
 
 
-@pytest.mark.parametrize("mode, kind, retries", [("limit", "quota_exhausted", 0), ("wrong_model", "model_not_found", 0)])
+@pytest.mark.parametrize("mode, kind, retries", [("limit", "quota_exhausted", 0), ("limit5h", "quota_exhausted", 0),
+                                              ("wrong_model", "model_not_found", 0)])
 def test_fatal_errors(fake, monkeypatch, mode, kind, retries):
     exe, _ = fake
     monkeypatch.setenv("FAKE_MODE", mode)

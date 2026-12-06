@@ -1,0 +1,13 @@
+variant,metric,queries,mean,diff_vs_original,wins,losses,p
+Original,ndcg@5,21,0.3499,0.0,0,0,
+Original,ndcg@10,21,0.4493,0.0,0,0,
+Original,ndcg@20,21,0.5567,0.0,0,0,
+UFD,ndcg@5,21,0.3438,-0.0061,9,8,0.907
+UFD,ndcg@10,21,0.4712,0.0218,11,8,0.5977
+UFD,ndcg@20,21,0.5923,0.0356,11,9,0.4239
+SFD,ndcg@5,21,0.5492,0.1993,13,7,0.0468
+SFD,ndcg@10,21,0.6227,0.1733,13,8,0.0457
+SFD,ndcg@20,21,0.7385,0.1818,13,8,0.0324
+Original+SFD,ndcg@5,21,0.5292,0.1792,13,7,0.0757
+Original+SFD,ndcg@10,21,0.6109,0.1615,13,8,0.0688
+Original+SFD,ndcg@20,21,0.7151,0.1584,14,7,0.0531

@@ -22,7 +22,8 @@ import subprocess
 from types import SimpleNamespace
 from typing import Any
 
-LIMIT_WORDS = ("usage limit", "rate limit", "limit reached", "limit will reset", "overloaded", "529", "429")
+LIMIT_WORDS = ("usage limit", "rate limit", "limit reached", "limit will reset", "hit your", "-hour limit",
+               "weekly limit", "out of usage credits", "overloaded", "529", "429")
 AUTH_WORDS = ("authenticate", "not logged in", "please run /login", "oauth", "invalid api key")
 
 
