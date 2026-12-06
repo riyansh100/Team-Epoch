@@ -1,6 +1,55 @@
 # Team-Epoch
 
-**Project No.: 2 — Dataset Description Generation**
+**Project No. 2 — Dataset Description Generation**
+
+Ready-to-use data is in [`ntcir_ddg_labels/`](ntcir_ddg_labels/): **37 queries, 437 datasets**, original human relevance labels, LLM relevance labels, and generated descriptions from **Claude Haiku 5.5 and Sonnet 5.5**. No generation or API key is needed to use these files.
+
+## Files to use
+
+| File | What it contains |
+|---|---|
+| [queries.csv](ntcir_ddg_labels/queries.csv) | 37 original NTCIR search queries (`qid`, `query`). |
+| [datasets.csv](ntcir_ddg_labels/datasets.csv) | 437 datasets: `doc_id`, title, original `description`, Data.gov `url`, and CSV `table_url`. |
+| [human_labels.csv](ntcir_ddg_labels/human_labels.csv) | **Original NTCIR human labels** for 695 query–dataset pairs. |
+| [llm_labels.csv](ntcir_ddg_labels/llm_labels.csv) | **Claude Opus 5.5 labels** for all 16,169 query–dataset pairs, with a short `reason`. |
+| [descriptions.jsonl](ntcir_ddg_labels/descriptions.jsonl) | **874 rows**: one row per dataset per model, with both generated UFD and SFD. Both models cover all 437 datasets. |
+
+## Original labels vs. LLM labels
+
+Labels score how relevant a dataset is to a query: **0 = not relevant, 1 = partially relevant, 2 = highly relevant**.
+
+The original human labels cover a small candidate pool for each query. A missing human label means **unjudged**, not grade 0. The LLM labels cover every query–dataset pair and can disagree with the human labels; they are separate judgments, not replacements. Use human labels for evaluation within the original pools, or LLM labels for evaluation across all 437 datasets.
+
+The label model (Opus 5.5) judged the original metadata and table content, without seeing the generated UFD/SFD. Haiku 5.5 and Sonnet 5.5 generated **descriptions**, not these relevance labels.
+
+## Generated UFD / SFD
+
+- **UFD (user-friendly description):** a readable summary of the dataset.
+- **SFD (search-friendly description):** an expanded description for retrieval.
+
+Each line of `descriptions.jsonl` is a JSON object with five fields: `doc_id`, `title`, `model`, `ufd`, `sfd`. Model values are `claude-haiku-5-5` and `claude-sonnet-5-5`. Join to datasets using `doc_id`, and to labels using `doc_id` (plus `qid` to identify the query). The original descriptions remain in `datasets.csv`.
+
+From the repository root:
+
+```python
+import pandas as pd
+
+datasets = pd.read_csv("ntcir_ddg_labels/datasets.csv")
+human = pd.read_csv("ntcir_ddg_labels/human_labels.csv")
+llm = pd.read_csv("ntcir_ddg_labels/llm_labels.csv")
+descriptions = pd.read_json("ntcir_ddg_labels/descriptions.jsonl", lines=True)
+
+# Choose one model before joining or evaluating.
+sonnet = descriptions[descriptions["model"] == "claude-sonnet-5-5"]
+data = datasets.merge(sonnet.drop(columns="title"), on="doc_id", validate="one_to_one")
+print(data[["title", "description", "ufd", "sfd"]].head())
+```
+
+## More details (optional)
+
+[Data credits and licences](ntcir_ddg_labels/README.md) · [Build the benchmark](notebooks/01_build_ntcir_ddg.ipynb) · [Generate descriptions](mac/README.md) · [Retrieval evaluation](notebooks/02_eval_retrieval.ipynb)
+
+The existing evaluation scripts expect a single model's generation file with an `id` field. For those scripts, filter the unified file to one model and rename `doc_id` to `id` before saving it as JSONL.
 
 ## Group Members
 
@@ -8,23 +57,3 @@
 2. **Prateek Saxena** — `ps5838` — [ps5838@nyu.edu](mailto:ps5838@nyu.edu)
 3. **Yu-Fei Shih** — `ys7237` — [ys7237@nyu.edu](mailto:ys7237@nyu.edu)
 4. **Zachary Wang** — `zw5361` — [zw5361@nyu.edu](mailto:zw5361@nyu.edu)
-
-## About
-
-LLM-powered automatic generation of concise and informative descriptions for tabular datasets.
-
-**Team Epoch** 
-
-## Reproducing AutoDDG on NTCIR-DDG
-
-The AutoDDG paper's NTCIR-DDG benchmark was never released, so we rebuild it from the public NTCIR-15 Data Search
-collection ([`mpkato/ntcir_data_search`](https://huggingface.co/datasets/mpkato/ntcir_data_search)).
-
-| Step | Where | File |
-|---|---|---|
-| Explore data, build the benchmark, acquire + profile tables (no LLM) | Colab | [`notebooks/01_build_ntcir_ddg.ipynb`](notebooks/01_build_ntcir_ddg.ipynb) |
-| Generate UFD/SFD descriptions with OpenCode Zen | Mac | [`mac/README.md`](mac/README.md) |
-| BM25 retrieval evaluation (NDCG@5/10/15/20) | Colab or Mac | [`notebooks/02_eval_retrieval.ipynb`](notebooks/02_eval_retrieval.ipynb) |
-
-AutoDDG is pinned to GitHub commit `f286ac6` everywhere (PyPI 0.1.2 is older). Every code path is tested offline on a
-synthetic fixture and a mock LLM server: `python -m pytest -q tests/test_pipeline.py`.

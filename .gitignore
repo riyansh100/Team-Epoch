@@ -6,5 +6,6 @@ __pycache__/
 tests/.cache/
 *.sqlite
 descriptions*.jsonl
+!ntcir_ddg_labels/descriptions.jsonl
 .DS_Store
 results/dsebench/
