@@ -57,7 +57,7 @@ python mac/zen_smoke_test.py
 It picks the first free model served on the chat-completions API. **Choose one model and pin it** for every experiment:
 
 ```bash
-export ZEN_MODEL="big-pickle"
+export ZEN_MODEL="deepseek-v4.1-flash-free"
 ```
 
 ```bash
@@ -72,10 +72,10 @@ changes, so trust the smoke test's listing over this README.
 
 ## 4. Get the intermediate files from Drive
 
-Download `MyDrive/ntcir_ddg/ntcir_ddg_intermediate.zip` (a few MB) to `~/Downloads`, then:
+Download `MyDrive/ntcir_ddg/ntcir_ddg_intermediate.zip` (about 35 MB) to `~/Downloads`, then:
 
 ```bash
-mkdir -p ~/ntcir_ddg && unzip -o ~/Downloads/ntcir_ddg_intermediate.zip -d ~/ntcir_ddg
+mkdir -p ~/ntcir_ddg && unzip -o ~/Downloads/ntcir_ddg_intermediate.zip "benchmark/*" intermediate/tables.jsonl -d ~/ntcir_ddg
 ```
 
 This gives `~/ntcir_ddg/benchmark/` and `~/ntcir_ddg/intermediate/tables.jsonl`. Try one real table:
@@ -136,7 +136,7 @@ NTCIR_DDG_WORK_DIR=~/ntcir_ddg jupyter lab notebooks/02_eval_retrieval.ipynb
 |---|---|
 | `.venv-mac` (AutoDDG + deps, Python 3.12) | ~330 MB |
 | uv download cache (`uv cache clean` frees it) | a few hundred MB |
-| `~/ntcir_ddg` (zip contents) | < 20 MB |
+| `~/ntcir_ddg` (zip contents) | ~50 MB |
 | `descriptions.jsonl` | ~5 MB |
 | `llm_cache.sqlite` (prompts + answers) | ~50–150 MB |
 | NLTK data (notebook 02 only) | ~40 MB |

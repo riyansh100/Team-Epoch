@@ -6,3 +6,5 @@ __pycache__/
 tests/.cache/
 *.sqlite
 descriptions*.jsonl
+.DS_Store
+results/dsebench/
