@@ -12,7 +12,7 @@ See the [main README](../README.md) for file links, the difference between human
 | `llm_labels.csv` | 16,169 | Claude Opus 5.5 relevance grades for every query–dataset pair, with reasons. |
 | `descriptions.jsonl` | 874 | `doc_id`, `title`, `model`, `ufd`, `sfd`; 437 rows each for Haiku 5.5 and Sonnet 5.5. |
 
-Grades: **0 = not relevant, 1 = partially relevant, 2 = highly relevant**. UFD is a user-friendly description; SFD is a search-friendly description. Generated text is preserved from the latest successful complete attempt for each dataset and model.
+Grades: **0 = not relevant, 1 = partially relevant, 2 = highly relevant**. UFD is a user-focused description; SFD is a search-focused description (the AutoDDG paper's terms). Generated text is preserved from the latest successful complete attempt for each dataset and model.
 
 `extra/` contains optional DSEBench human labels, the labelling prompt, and its licence.
 

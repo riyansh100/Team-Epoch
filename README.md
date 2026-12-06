@@ -2,6 +2,15 @@
 
 **Project No. 2 — Dataset Description Generation**
 
+## Start here: run the walkthrough notebook
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/riyansh100/Team-Epoch/blob/ntcir-ddg-pipeline/notebooks/00_walkthrough.ipynb)
+
+**[`notebooks/00_walkthrough.ipynb`](notebooks/00_walkthrough.ipynb) explains what we are doing, from zero, and re-runs it.** It covers the task (text query → dataset search), the NTCIR data, how the human and LLM relevance labels were made and how they compare, what AutoDDG does and exactly which AutoDDG functions we call, a real AutoDDG run on three tables, the full retrieval evaluation (AutoDDG's own BM25 and NDCG) and the results. It runs on a free Colab CPU in a few minutes, with no API key and no GPU.
+
+- **Colab:** click the badge, then *Runtime → Run all*. The first cell clones this repo (branch `ntcir-ddg-pipeline`) and AutoDDG at the pinned commit `f286ac6`, and installs AutoDDG.
+- **Locally:** from a clone of this branch, `pip install -r requirements-mac.txt matplotlib jupyter`, then open the notebook.
+
 Ready-to-use data is in [`ntcir_ddg_labels/`](ntcir_ddg_labels/): **37 queries, 437 datasets**, original human relevance labels, LLM relevance labels, and generated descriptions from **Claude Haiku 5.5 and Sonnet 5.5**. No generation or API key is needed to use these files.
 
 ## Files to use
@@ -24,8 +33,8 @@ The label model (Opus 5.5) judged the original metadata and table content, witho
 
 ## Generated UFD / SFD
 
-- **UFD (user-friendly description):** a readable summary of the dataset.
-- **SFD (search-friendly description):** an expanded description for retrieval.
+- **UFD (user-focused description):** a readable summary of the dataset.
+- **SFD (search-focused description):** an expanded description for retrieval.
 
 Each line of `descriptions.jsonl` is a JSON object with five fields: `doc_id`, `title`, `model`, `ufd`, `sfd`. Model values are `claude-haiku-5-5` and `claude-sonnet-5-5`. Join to datasets using `doc_id`, and to labels using `doc_id` (plus `qid` to identify the query). The original descriptions remain in `datasets.csv`.
 
