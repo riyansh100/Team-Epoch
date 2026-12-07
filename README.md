@@ -11,6 +11,15 @@
 - **Colab:** click the badge, then *Runtime → Run all*. The first cell clones this repo (branch `ntcir-ddg-pipeline`) and AutoDDG at the pinned commit `f286ac6`, and installs AutoDDG.
 - **Locally:** from a clone of this branch, `pip install -r requirements-mac.txt matplotlib jupyter`, then open the notebook.
 
+## Then: Method 2, modern retrieval
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/riyansh100/Team-Epoch/blob/ntcir-ddg-pipeline/notebooks/03_modern_retrieval.ipynb)
+
+**[`notebooks/03_modern_retrieval.ipynb`](notebooks/03_modern_retrieval.ipynb) asks whether AutoDDG's descriptions still help when the search engine is modern.** It compares BM25 with open embedding models (gte-large, bge-m3, Qwen3-Embedding), hybrid search (BM25 + embeddings, fused with RRF), rerankers (bge-reranker-v2-m3, Qwen3-Reranker) and table-aware tricks (one vector per column, LLM-guessed schemas, HyDE query expansion), with what each costs in time. It shows each step on real examples: the exact text a model reads, its vector, the similarity, the reranker's input. Long texts open in a scrollable viewer, and a [text gallery](notebooks/method2_data/text_gallery.md) shows them on one GitHub page.
+
+- **Colab (GPU runtime for the first run):** click the badge, choose *Runtime → Change runtime type → T4 GPU*, then *Runtime → Run all*. The first run downloads five open models (~7.6 GB) and scores every query against every dataset, saving the scores in `notebooks/method2_data/scores.npz`. Commit that file (with `scores_meta.json`) and later runs only load it, so they also work on a CPU runtime. All results and the summary at the end are computed from the run.
+- **Locally:** use a separate environment from `requirements-mac.txt` (AutoDDG pins an old `huggingface-hub`): `pip install torch transformers sentence-transformers matplotlib scikit-learn jupyter`, then open the notebook; its first cell installs AutoDDG. Running the models needs a GPU (CUDA or Apple MPS).
+
 Ready-to-use data is in [`ntcir_ddg_labels/`](ntcir_ddg_labels/): **37 queries, 437 datasets**, original human relevance labels, LLM relevance labels, and generated descriptions from **Claude Haiku 5.5 and Sonnet 5.5**. No generation or API key is needed to use these files.
 
 ## Files to use
