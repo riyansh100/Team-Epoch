@@ -91,6 +91,13 @@ def test_nb01_edge_cases(nb01_first):
     assert not t("slowurl")["error"] and t("slowurl")["file_source"] == "archive"
     m = t("multi")
     assert not m["error"] and m["n_csv_files"] == 2 and m["n_rows"] == 10  # policy "first"
+    # top values: full-table vocabularies for text columns, numeric columns skipped
+    tv = t("malformed")["top_values"]
+    assert set(tv) == {"date", "offense", "district"}
+    assert {v for v, _ in tv["offense"]["top"]} <= {"Burglary", "Assault", "Theft", "Robbery"}
+    assert sum(c for _, c in tv["offense"]["top"]) == 20 and tv["offense"]["top_share"] == 1.0
+    assert t("large")["top_values"]["state"]["from_sample"] and not tv["offense"]["from_sample"]
+    assert "Montréal" in {v for v, _ in t("latin1")["top_values"]["city"]["top"]}
     # every successful table carries the fields the Mac script needs
     for r in tables.values():
         if not r["error"]:
@@ -309,3 +316,118 @@ def test_nb02_original_only_before_any_llm(nb01_first, tmp_path):
                         "NTCIR_DDG_DESCRIPTIONS": str(tmp_path / "none.jsonl"),
                         "NTCIR_DDG_OVERRIDES": json.dumps({"POOL_SET": "planned"})})
     assert "evaluating Original only" in out and "benchmark: planned" in out
+
+
+def test_nb01_url_rows_upgraded_to_archive(fixture_dir, tmp_path):
+    """A first run that only used live URLs; a later run with ARCHIVE_EXTRACT='all' redoes those tables from the
+    archive snapshot."""
+    fx, meta = fixture_dir
+    work, raw = tmp_path / "work", tmp_path / "raw"
+    run_notebook("01_build_ntcir_ddg.ipynb", tmp_path / "r1.ipynb",
+                 nb01_env(fx, work, raw, AUTO_SELECT_CONFIG=False, MANUAL_CONFIG=MANUAL, ACQUISITION_STRATEGY="url"))
+    first = last_by_id(jsonl(work / "intermediate" / "tables.jsonl"))
+    url_ok = {i for i, r in first.items() if not r["error"]}
+    assert url_ok and all(first[i]["file_source"] == "url" for i in url_ok)
+    blank = meta["ids"]["blankurl"]
+    assert first[blank]["error"].startswith("empty") and first[blank]["file_source"] == "url"
+    import shutil
+
+    shutil.rmtree(raw)  # a new Colab session: local raw copies are gone
+    out = run_notebook("01_build_ntcir_ddg.ipynb", tmp_path / "r2.ipynb",
+                       nb01_env(fx, work, raw, AUTO_SELECT_CONFIG=False, MANUAL_CONFIG=MANUAL))
+    assert f"of which {len(url_ok) + 1} were profiled from a live-URL copy" in out  # +1: the blank download
+    final = last_by_id(jsonl(work / "intermediate" / "tables.jsonl"))
+    ok = {i: r for i, r in final.items() if not r["error"]}
+    assert all(r["file_source"] == "archive" for r in ok.values())
+    assert len(ok) > len(url_ok)
+    assert not final[blank]["error"] and final[blank]["n_rows"] == 18
+    # a third run does nothing new
+    out3 = run_notebook("01_build_ntcir_ddg.ipynb", tmp_path / "r3.ipynb",
+                        nb01_env(fx, work, raw, AUTO_SELECT_CONFIG=False, MANUAL_CONFIG=MANUAL))
+    assert "files to take from the archive: 0" in out3
+
+
+def test_cap_cells():
+    sys.path.insert(0, str(ROOT / "mac"))
+    import zen_common as zc
+
+    normal = "a,b\n1,hello\n2,world\n"
+    assert zc.cap_cells(normal, 1000) == (normal, 0)
+    geom = "id,the_geom\n" + "".join(f'{i},"POLYGON ((' + "1 2, " * 5000 + '1 2))"\n' for i in range(3))
+    capped, n = zc.cap_cells(geom, 1000)
+    assert n == 3 and len(capped) < 3500 and capped.startswith("id,the_geom\n")
+    import io
+
+    import pandas as pd
+
+    assert pd.read_csv(io.StringIO(capped)).shape == (3, 2)
+
+
+def test_generate_caps_huge_cells(generated, mock, tmp_path):
+    rows = jsonl(generated["tables"])
+    t = next(r for r in rows if not r.get("error"))
+    big = dict(t, id="huge-cells", sample_csv="id,the_geom\n" + "".join(
+        f'{i},"MULTIPOLYGON (((' + "-76.6 39.3, " * 20000 + '-76.6 39.3)))"\n' for i in range(5)))
+    tables = tmp_path / "tables.jsonl"
+    tables.write_text(json.dumps(big) + "\n")
+    reset()
+    r = mac("generate_descriptions.py", "--tables", str(tables), "--out", str(tmp_path / "d.jsonl"),
+            "--model", "mock-free", "--yes")
+    assert r.returncode == 0, r.stdout[-2000:]
+    row = jsonl(tmp_path / "d.jsonl")[0]
+    assert row["sample_cells_truncated"] == 5 and "cut to 1000 chars" in row["warning"]
+
+
+LBZIP2_DIR = os.environ.get("LBZIP2_DIR")  # optional: a directory holding lbzip2 (what Colab uses)
+
+
+@pytest.mark.parametrize("decompressor", ["bzip2", "lbzip2"])
+def test_sharded_archive_pass(fixture_dir, tmp_path, decompressor):
+    """URL-only run, then 3 shards on 3 'machines' (own raw dirs), then a merge run: same result as one full pass,
+    and every archive member is seen by exactly one shard."""
+    import shutil
+    import tarfile
+
+    path = os.environ["PATH"]
+    if decompressor == "lbzip2":
+        found = shutil.which("lbzip2") or (LBZIP2_DIR and shutil.which("lbzip2", path=LBZIP2_DIR))
+        if not found:
+            pytest.skip("lbzip2 not installed (set LBZIP2_DIR)")
+        path = f"{Path(found).parent}{os.pathsep}{path}"
+    else:  # hide lbzip2/pbzip2 so the notebook falls back to bzip2
+        path = os.pathsep.join(p for p in path.split(os.pathsep)
+                               if not (Path(p) / "lbzip2").exists() and not (Path(p) / "pbzip2").exists())
+    fx, meta = fixture_dir
+    work = tmp_path / "work"
+
+    def run(name, raw, **ov):
+        env = nb01_env(fx, work, tmp_path / raw, AUTO_SELECT_CONFIG=False, MANUAL_CONFIG=MANUAL, **ov)
+        env["PATH"] = path
+        return run_notebook("01_build_ntcir_ddg.ipynb", tmp_path / f"{name}.ipynb", env)
+
+    run("url", "raw_url", ACQUISITION_STRATEGY="url")
+    for k in (0, 1):
+        out = run(f"s{k}", f"raw_s{k}", SHARD=k, NUM_SHARDS=3)
+        assert f"SHARD {k}/3 COMPLETE" in out and decompressor in out
+    out = run("early", "raw_early")  # shard 2 missing: must not start a full pass
+    assert "Some shards have not finished: 2/3" in out
+    assert f"SHARD 2/3 COMPLETE" in run("s2", "raw_s2", SHARD=2, NUM_SHARDS=3)
+    out = run("final", "raw_final")
+    assert "all 3 shards complete: 1 needed files are not in the archive" in out
+    assert "files to take from the archive: 0" in out
+
+    seen = []
+    for k in range(3):
+        st = json.loads((work / "acquisition" / "shards" / f"state_shard{k}of3.json").read_text())
+        seen += st["member_names"]
+    members = [m.name for m in tarfile.open(fx / "hf" / "data_search_e_data.tar.bz2", "r:bz2")]
+    assert seen == members  # every member exactly once, in archive order
+
+    final = last_by_id(jsonl(work / "intermediate" / "tables.jsonl"))
+    ok = {i: r for i, r in final.items() if not r["error"]}
+    assert all(r["file_source"] == "archive" for r in ok.values())
+    ids = meta["ids"]
+    assert final[ids["missing"]]["error"].startswith("not_acquired")
+    assert final[ids["htmlpage"]]["error"].startswith("html") and final[ids["empty"]]["error"].startswith("empty")
+    assert final[ids["large"]]["n_rows"] == 12000 and final[ids["multi"]]["n_rows"] == 10
+    assert len(ok) == len(final) - 3

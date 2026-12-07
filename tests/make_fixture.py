@@ -16,7 +16,7 @@ Edge cases built in (each is checked by tests/test_pipeline.py):
     * an HTML error page saved as .text.csv, an empty file
     * a dataset with several CSV files (multi-file policy) and junk non-CSV members
     * a needed file missing from the archive AND dead at its URL (acquisition failure)
-    * URLs that are alive / 404 / return HTML / are slow / serve drifted content
+    * URLs that are alive / 404 / return HTML / are slow / serve drifted content / serve a blank file
     * data_format says "csv" but the MIME suffix says text.html (CSV-mode differences)
 
 Usage:  python tests/make_fixture.py <out_dir>
@@ -132,6 +132,8 @@ def build(out: Path) -> dict:
                 web_files[webname] = content + content.splitlines(keepends=True)[-1]
             elif mode == "html":
                 web_files[webname] = HTML_PAGE.encode()
+            elif mode == "blank":   # the live URL now serves an empty file; the archive has the real one
+                web_files[webname] = b"\n\n"
             # dead -> not served (404)
             data.append({"data_format": fs["fmt"], "data_organization": "Fixture Agency",
                          "data_url": url, "data_filename": fname})
@@ -231,6 +233,11 @@ def build(out: Path) -> dict:
                              [plain("school", 12, url_mode="slow")]))
     expected["slowurl"] = "ok"
 
+    ids["crime"].append(add("blankurl", "Crime incidents blank download",
+                            "Crime incidents whose live URL now returns a blank file.",
+                            [plain("crime", 18, url_mode="blank")]))
+    expected["blankurl"] = "ok:archive"
+
     # data_format says csv, but the stored file is an HTML page (mime text.html)
     ids["crime"].append(add("fmtonly", "Crime incidents portal page", "Portal page for crime data.",
                             [{"content": HTML_PAGE.encode(), "fmt": "csv", "mime": "text.html",
@@ -243,6 +250,11 @@ def build(out: Path) -> dict:
     # unrelated junk members in the archive
     for i in range(20):
         files[hashlib.sha256(f"junk{i}".encode()).hexdigest() + ".application.pdf"] = PDF_JUNK
+    # filler text so that the archive spans many bzip2 blocks (the shard tests need real block boundaries)
+    vocab = ["".join(rng.choice("abcdefghijklmnop") for _ in range(rng.randint(2, 9))) for _ in range(3000)]
+    for i in range(36):
+        lines = (" ".join(rng.choice(vocab) for _ in range(14)) for _ in range(6000))
+        files[hashlib.sha256(f"filler{i}".encode()).hexdigest() + ".text.plain"] = "\n".join(lines).encode()
 
     # ---- topics & qrels ----
     def qrels_for(qid: str, rel_kind: str, nonrel: list[str], l2: int = 2) -> list[str]:
@@ -294,7 +306,8 @@ def build(out: Path) -> dict:
     # archive: directory entry first, members in shuffled order like the real one
     names = sorted(files)
     rng.shuffle(names)
-    with tarfile.open(hf / "data_search_e_data.tar.bz2", "w:bz2") as tar:
+    # one single bzip2 stream like the real archive; level 1 = 100 kB blocks, so there are many of them
+    with tarfile.open(hf / "data_search_e_data.tar.bz2", "w:bz2", compresslevel=1) as tar:
         d = tarfile.TarInfo("data_search_e_data/")
         d.type = tarfile.DIRTYPE
         tar.addfile(d)

@@ -19,11 +19,13 @@ How AutoDDG picks a client (checked against commit f286ac6):
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import io
 import json
 import random
 import sqlite3
+import sys
 import threading
 import time
 import warnings
@@ -37,6 +39,7 @@ import openai  # noqa: E402
 import pandas as pd  # noqa: E402
 from autoddg import AutoDDG  # noqa: E402
 from autoddg.llm.base import LLMClient  # noqa: E402
+from claude_cli import ClaudeCLIError  # noqa: E402  (same folder; the `claude -p` backend)
 
 DEFAULT_BASE_URL = "https://opencode.ai/zen/v1"
 
@@ -75,6 +78,16 @@ def _body_text(err: Exception) -> str:
 def classify(err: Exception) -> tuple[str, int, bool]:
     """(kind, exit_code, retryable) for an exception raised by the openai client."""
     text = _body_text(err).lower()
+    if isinstance(err, ClaudeCLIError):  # `claude -p` backend
+        if err.kind == "limit":
+            if "overloaded" in text or "529" in text or "rate limit" in text or "429" in text:
+                return "rate_limited", EXIT_RATE, True
+            return "quota_exhausted", EXIT_RATE, False  # subscription usage limit: stop, resume after the reset
+        if err.kind == "auth":
+            return "auth", EXIT_AUTH, False
+        if err.kind == "model":
+            return "model_not_found", EXIT_MODEL, False
+        return ("network" if err.kind == "timeout" else "cli_error"), EXIT_API, True
     if isinstance(err, openai.AuthenticationError | openai.PermissionDeniedError):
         return "auth", EXIT_AUTH, False
     if isinstance(err, openai.NotFoundError):
@@ -216,6 +229,8 @@ class CachingLLMClient(LLMClient):
             rec["retries"] += retries
             for k in ("prompt_tokens", "completion_tokens", "total_tokens"):
                 rec[k] += int((usage or {}).get(k) or 0)
+            if (usage or {}).get("cost_usd") is not None:  # `claude -p` reports an API-price equivalent
+                rec["cost_usd"] = round(rec.get("cost_usd", 0.0) + float(usage["cost_usd"]), 6)
 
     # -- cache
     @staticmethod
@@ -276,6 +291,9 @@ class CachingLLMClient(LLMClient):
                     usage = {"prompt_tokens": resp.usage.prompt_tokens,
                              "completion_tokens": resp.usage.completion_tokens,
                              "total_tokens": resp.usage.total_tokens}
+                    for extra in ("cost_usd", "thinking_tokens"):
+                        if getattr(resp.usage, extra, None) is not None:
+                            usage[extra] = getattr(resp.usage, extra)
                 result = {"choices": [{"message": {"role": resp.choices[0].message.role or "assistant",
                                                    "content": content}}],
                           "usage": usage, "model": getattr(resp, "model", None) or model}
@@ -316,14 +334,35 @@ def build_autoddg(llm: CachingLLMClient, model: str, description_words: int = 10
 
 
 # ----------------------------------------------------------------------------------------------------------- flow
+def cap_cells(sample_csv: str, max_chars: int) -> tuple[str, int]:
+    """Truncate CSV cells longer than max_chars (e.g. WKT geometries of 100k characters) so prompts stay within the
+    model's context. Returns the sample unchanged (same string) when no cell is that long."""
+    if max_chars <= 0 or max((len(line) for line in sample_csv.splitlines()), default=0) <= max_chars:
+        return sample_csv, 0
+    csv.field_size_limit(sys.maxsize)
+    rows = list(csv.reader(io.StringIO(sample_csv)))
+    n = 0
+    for row in rows:
+        for i, value in enumerate(row):
+            if len(value) > max_chars:
+                row[i] = value[:max_chars] + " [truncated]"
+                n += 1
+    if n == 0:
+        return sample_csv, 0
+    out = io.StringIO()
+    csv.writer(out, lineterminator="\n").writerows(rows)
+    return out.getvalue(), n
+
+
 def semantic_lines(details: str) -> int:
     return sum(1 for line in details.splitlines() if line.startswith("**"))
 
 
 def describe_table(pipe: AutoDDG, llm: CachingLLMClient, table: dict, *, group_size: int = 0, wide_cols: int = 40,
-                   wide_group_size: int = 10, fallback_group_size: int = 5) -> dict[str, Any]:
+                   wide_group_size: int = 10, fallback_group_size: int = 5,
+                   max_cell_chars: int = 1000) -> dict[str, Any]:
     """Quick-start flow for one tables.jsonl record. Raises on API failure."""
-    sample_csv = table["sample_csv"]
+    sample_csv, n_truncated = cap_cells(table["sample_csv"], max_cell_chars)
     # rebuild the sample exactly as written (no NA conversion, no type inference)
     sample_df = pd.read_csv(io.StringIO(sample_csv), dtype=str, keep_default_na=False)
     n_cols = sample_df.shape[1]
@@ -365,16 +404,20 @@ def describe_table(pipe: AutoDDG, llm: CachingLLMClient, table: dict, *, group_s
     total = {k: sum(u[k] for u in usage.values()) for k in
              ("calls", "cached_calls", "prompt_tokens", "completion_tokens", "total_tokens", "retries")}
     total["latency_s"] = round(sum(u["latency_s"] for u in usage.values()), 3)
+    if any("cost_usd" in u for u in usage.values()):
+        total["cost_usd"] = round(sum(u.get("cost_usd", 0.0) for u in usage.values()), 6)
     return {"topic": topic, "semantic_details": semantic_details, "semantic_profile": semantic_profile, "ufd": ufd,
             "sfd": sfd, "n_cols": n_cols, "group_size_used": used, "semantic_columns_covered": best_cov,
+            "sample_cells_truncated": n_truncated,
             "usage": usage, "usage_total": total}
 
 
 def estimate_table(table: dict, group_size: int, wide_cols: int, wide_group_size: int,
-                   description_words: int) -> tuple[int, int]:
+                   description_words: int, max_cell_chars: int = 1000) -> tuple[int, int]:
     """Rough (calls, tokens) for one table; ~4 characters per token."""
+    sample_csv, _ = cap_cells(table["sample_csv"], max_cell_chars)
     try:
-        df = pd.read_csv(io.StringIO(table["sample_csv"]), dtype=str, keep_default_na=False)
+        df = pd.read_csv(io.StringIO(sample_csv), dtype=str, keep_default_na=False)
     except Exception:  # noqa: BLE001
         return 0, 0
     n_cols = df.shape[1]
@@ -382,7 +425,7 @@ def estimate_table(table: dict, group_size: int, wide_cols: int, wide_group_size
     sem_calls = 1 if gs == 0 else -(-n_cols // gs)
     head = df.head(5)
     col_chars = sum(len(str(c)) + sum(len(v) for v in head[c]) + 40 for c in df.columns)
-    sample = len(table["sample_csv"])
+    sample = len(sample_csv)
     sem_in = sem_calls * 1800 + col_chars
     sem_out = n_cols * 220
     topic_in = 300 + len(table.get("title") or "") + len(table.get("original_description") or "") + sample

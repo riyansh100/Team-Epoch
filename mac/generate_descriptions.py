@@ -12,9 +12,12 @@ Follows AutoDDG's quick-start notebook exactly (see zen_common.describe_table):
 Every completion is cached in SQLite (re-runs cost nothing; a crash loses at most the call in flight), every finished
 table is appended to the output immediately, and tables that already succeeded are skipped on the next run.
 
-Example:
-    python mac/generate_descriptions.py --tables data/intermediate/tables.jsonl \
-        --out data/descriptions/descriptions.jsonl --model big-pickle --limit 5
+Examples:
+    python mac/generate_descriptions.py --tables ~/ntcir_ddg/intermediate/tables.jsonl \
+        --out ~/ntcir_ddg/descriptions/deepseek/descriptions.jsonl --model deepseek-v4.1-flash --limit 5
+    # on a Claude subscription through headless Claude Code (no API key, no API credits):
+    python mac/generate_descriptions.py --backend claude-cli --model claude-haiku-5-5 --effort low \
+        --tables ~/ntcir_ddg/intermediate/tables.jsonl --out ~/ntcir_ddg/descriptions/haiku55/descriptions.jsonl
 """
 
 from __future__ import annotations
@@ -33,6 +36,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import zen_common as zc  # noqa: E402
+from claude_cli import ClaudeCLIClient  # noqa: E402
+
+
+class _SkipModels(Exception):
+    pass
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -55,6 +63,9 @@ def main() -> int:
     ap.add_argument("--tables", required=True, type=Path, help="intermediate/tables.jsonl from notebook 01")
     ap.add_argument("--out", required=True, type=Path, help="descriptions.jsonl (appended to)")
     ap.add_argument("--model", required=True, help="exact model id; pin ONE model for all experiments")
+    ap.add_argument("--backend", choices=["zen", "claude-cli"], default="zen",
+                    help="zen: OpenAI-compatible API (OpenCode Zen); claude-cli: headless `claude -p` on your plan")
+    ap.add_argument("--effort", default="low", help="claude-cli only: --effort passed to Claude Code ('' = default)")
     ap.add_argument("--base-url", default=os.environ.get("ZEN_BASE_URL", zc.DEFAULT_BASE_URL))
     ap.add_argument("--api-key-env", default="OPENCODE_API_KEY")
     ap.add_argument("--cache", type=Path, help="SQLite cache (default: llm_cache.sqlite next to --out)")
@@ -66,6 +77,8 @@ def main() -> int:
     ap.add_argument("--wide-cols", type=int, default=40, help="tables wider than this use --wide-group-size")
     ap.add_argument("--wide-group-size", type=int, default=10)
     ap.add_argument("--description-words", type=int, default=100, help="AutoDDG default: 100")
+    ap.add_argument("--max-cell-chars", type=int, default=1000,
+                    help="truncate longer sample cells (e.g. WKT geometries) in prompts; 0 = never")
     ap.add_argument("--temperature", choices=["auto", "send", "omit"], default="auto",
                     help="send temperature=0 (auto: unless /models says the model rejects it)")
     ap.add_argument("--max-retries", type=int, default=8)
@@ -74,8 +87,11 @@ def main() -> int:
     ap.add_argument("--yes", action="store_true", help="do not ask for confirmation")
     args = ap.parse_args()
 
-    api_key = os.environ.get(args.api_key_env)
-    if not api_key:
+    cli = args.backend == "claude-cli"
+    if cli:
+        args.base_url, args.temperature = "claude-cli", "omit"
+    api_key = None if cli else os.environ.get(args.api_key_env)
+    if not cli and not api_key:
         print(f"WARNING: ${args.api_key_env} is not set; Zen rejects keyless calls (429 FreeUsageLimitError).")
 
     tables = [t for t in read_jsonl(args.tables)]
@@ -114,7 +130,11 @@ def main() -> int:
 
     # ---- models / temperature
     models, model_info = [], None
+    if cli:
+        print(f"backend claude-cli: model {args.model}, effort {args.effort or 'default'}; temperature cannot be set")
     try:
+        if cli:
+            raise _SkipModels
         models = zc.fetch_models(args.base_url, api_key)
         model_info = next((m for m in models if m.get("id") == args.model), None)
         if model_info is None:
@@ -125,6 +145,8 @@ def main() -> int:
             if not zc.chat_compatible(model_info):
                 print("ERROR: this model is not served on chat-completions; pick another (see zen_smoke_test.py).")
                 return zc.EXIT_MODEL
+    except _SkipModels:
+        pass
     except Exception as e:  # noqa: BLE001
         print(f"note: GET /models failed ({e}); continuing")
     send_temp = {"send": True, "omit": False}.get(args.temperature, zc.supports_temperature(model_info) is not False)
@@ -135,7 +157,7 @@ def main() -> int:
     calls = tokens = 0
     for i in todo:
         c, t = zc.estimate_table(usable[i], args.group_size, args.wide_cols, args.wide_group_size,
-                                 args.description_words)
+                                 args.description_words, args.max_cell_chars)
         calls, tokens = calls + c, tokens + t
     print(f"\nPLAN: {len(todo)} tables to run ({n_done} already done, {n_err} previous errors"
           f"{'' if args.retry_errors else ' not retried without --retry-errors'}), concurrency {args.concurrency}")
@@ -149,7 +171,9 @@ def main() -> int:
             return zc.EXIT_OK
 
     cache = args.cache or args.out.parent / "llm_cache.sqlite"
-    llm = zc.CachingLLMClient(zc.make_openai_client(args.base_url, api_key), str(cache),
+    client = (ClaudeCLIClient(effort=args.effort or None) if cli
+              else zc.make_openai_client(args.base_url, api_key))
+    llm = zc.CachingLLMClient(client, str(cache),
                               send_temperature=send_temp, max_retries=args.max_retries)
     pipe = zc.build_autoddg(llm, args.model, args.description_words)
     autoddg_version = pkg_version("autoddg")
@@ -165,17 +189,23 @@ def main() -> int:
         t = usable[doc_id]
         row = {"id": doc_id, "model": args.model, "base_url": args.base_url,
                "temperature": 0.0 if send_temp else "omitted", "description_words": args.description_words,
+               "backend": args.backend, "effort": (args.effort or "default") if cli else None,
                "autoddg_version": autoddg_version, "title": t.get("title"), "topic": None, "semantic_profile": None,
                "ufd": None, "sfd": None, "error": None, "error_kind": None}
         t0 = time.time()
         try:
             res = zc.describe_table(pipe, llm, t, group_size=args.group_size, wide_cols=args.wide_cols,
-                                    wide_group_size=args.wide_group_size)
+                                    wide_group_size=args.wide_group_size, max_cell_chars=args.max_cell_chars)
             row.update({k: res[k] for k in ("topic", "semantic_profile", "ufd", "sfd", "n_cols", "group_size_used",
-                                            "semantic_columns_covered", "usage", "usage_total")})
+                                            "semantic_columns_covered", "sample_cells_truncated", "usage",
+                                            "usage_total")})
+            warn = []
             if res["semantic_columns_covered"] < res["n_cols"]:
-                row["warning"] = (f"semantic profile covers {res['semantic_columns_covered']}/{res['n_cols']} "
-                                  "columns")
+                warn.append(f"semantic profile covers {res['semantic_columns_covered']}/{res['n_cols']} columns")
+            if res["sample_cells_truncated"]:
+                warn.append(f"{res['sample_cells_truncated']} sample cells cut to {args.max_cell_chars} chars")
+            if warn:
+                row["warning"] = "; ".join(warn)
         except zc.FatalAPIError as e:
             row["error"], row["error_kind"] = str(e), e.kind
             if e.kind in ("auth", "model_not_found", "unsupported_parameter", "quota_exhausted"):
@@ -197,7 +227,7 @@ def main() -> int:
             ut = row.get("usage_total") or {}
             print(f"[{n}/{len(todo)}] {doc_id[:8]} {row['latency_s']:6.1f}s "
                   f"calls={ut.get('calls', '-')} cached={ut.get('cached_calls', '-')} "
-                  f"tok={ut.get('total_tokens', '-')} {'ERROR ' + row['error'][:120] if row['error'] else 'ok'}"
+                  f"tok={ut.get('total_tokens', '-')}{' $%.4f' % ut['cost_usd'] if 'cost_usd' in ut else ''} {'ERROR ' + row['error'][:120] if row['error'] else 'ok'}"
                   f"{'  (' + row['warning'] + ')' if row.get('warning') else ''}", flush=True)
 
     interrupted = False
