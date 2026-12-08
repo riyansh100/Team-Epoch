@@ -1,10 +1,13 @@
 """BM25 baseline: rank each query's datasets by title + description and score with NDCG.
 
-    python -m agentic.first_stage --variant original --out results/m4_first_stage.csv
+    python -m agentic.first_stage --variant sfd --descriptions ntcir_ddg_labels/descriptions.jsonl \
+        --description-model claude-haiku-5-5 --out results/m4_first_stage.csv
 
 Variants:
   original  title + original description
   ufd, sfd  title + generated description from --descriptions
+
+Ranking and NDCG come from evaluation/open_corpus.py, so scores match the team's other evaluations.
 """
 
 from __future__ import annotations
@@ -12,12 +15,11 @@ from __future__ import annotations
 import argparse
 import csv
 import statistics
-import warnings
+import sys
 from pathlib import Path
 
-warnings.filterwarnings("ignore", message="transformers and torch not available")
-from autoddg.ranking import compute_ndcg  # noqa: E402
-from autoddg.search import SimpleSearchEngine  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "evaluation"))
+import open_corpus as oc  # noqa: E402
 
 from agentic.data import LABEL_SETS, Benchmark, load, load_generated  # noqa: E402
 
@@ -27,18 +29,17 @@ VARIANTS = ("original", "ufd", "sfd")
 
 def ndcg(ranking: list[str], grades: dict[str, int], universe: list[str], k: int) -> float:
     """NDCG@k of a ranking. The ideal ranking uses every graded dataset in the universe."""
-    gains = [float(grades.get(d, 0)) for d in ranking]
-    ideal = sorted((float(grades.get(d, 0)) for d in universe), reverse=True)
-    return compute_ndcg(gains, ideal, k)
+    return oc.ndcg(ranking, grades, k, set(universe))
 
 
-def doc_texts(bench: Benchmark, variant: str, descriptions: Path | None) -> tuple[dict[str, str], str | None]:
+def doc_texts(bench: Benchmark, variant: str, descriptions: Path | None,
+              model: str | None = None) -> tuple[dict[str, str], str | None]:
     """Description text per dataset for the chosen variant, and the model that wrote it."""
     if variant == "original":
         return {d: ds.description for d, ds in bench.datasets.items()}, None
     if descriptions is None:
         raise SystemExit(f"--descriptions is required for variant {variant}")
-    rows, model = load_generated(descriptions)
+    rows, model = load_generated(descriptions, model)
     texts = {d: row[variant] for d, row in rows.items() if row.get(variant)}
     missing = len(bench.datasets.keys() - texts.keys())
     if missing:
@@ -51,23 +52,16 @@ class BM25Ranker:
 
     def __init__(self, bench: Benchmark, texts: dict[str, str]):
         self.bench, self.texts = bench, texts
-        self._engines: dict[tuple[str, ...], SimpleSearchEngine] = {}
-
-    def _engine(self, universe: list[str]) -> SimpleSearchEngine:
-        # index in id order so that ties are broken the same way on every run
-        key = tuple(sorted(universe))
-        if key not in self._engines:
-            engine = SimpleSearchEngine("BM25")
-            engine.index_documents(
-                {d: {"title": self.bench.datasets[d].title, "description": self.texts.get(d, "")} for d in key},
-                index_fields={"title": 1, "description": 1})
-            self._engines[key] = engine
-        return self._engines[key]
+        self.engine_cls = oc.make_bm25()
+        self._rankers: dict[tuple[str, ...], oc.BM25Ranker] = {}
 
     def rank(self, query: str, universe: list[str]) -> list[str]:
-        """Every dataset in the universe, best BM25 match first."""
-        _, _, ranked = self._engine(universe).search(query, size=len(universe))
-        return [doc_id for doc_id, _score, _grade in ranked]
+        """Every dataset in the universe, best BM25 match first (ties keep id order)."""
+        key = tuple(sorted(universe))
+        if key not in self._rankers:
+            docs = {d: {"title": self.bench.datasets[d].title, "description": self.texts.get(d, "")} for d in key}
+            self._rankers[key] = oc.BM25Ranker(self.engine_cls, docs, {"title": 1, "description": 1})
+        return self._rankers[key].rank(query)
 
 
 def run(bench: Benchmark, variant: str, texts: dict[str, str]) -> list[dict]:
@@ -114,6 +108,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--variant", choices=VARIANTS, default="original")
     ap.add_argument("--descriptions", type=Path)
+    ap.add_argument("--description-model", help="model to use when the descriptions file has several")
     ap.add_argument("--out", type=Path, default=Path("results/m4_first_stage.csv"))
     args = ap.parse_args()
 
@@ -121,7 +116,7 @@ def main() -> None:
     for label_set in LABEL_SETS:
         print(f"{label_set}: {len(bench.qids(label_set))} queries kept, "
               f"{len(bench.dropped[label_set])} dropped (no relevant dataset)")
-    texts, model = doc_texts(bench, args.variant, args.descriptions)
+    texts, model = doc_texts(bench, args.variant, args.descriptions, args.description_model)
     rows = run(bench, args.variant, texts)
     for row in rows:
         row["description_model"] = model or ""

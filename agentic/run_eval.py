@@ -1,7 +1,11 @@
 """Run the agent conditions and write one row per query and condition.
 
-    python -m agentic.run_eval --model claude-haiku-5-5 --conditions static_L2,progressive \
+    python -m agentic.run_eval --model claude-haiku-5-5 --variant sfd \
+        --descriptions ntcir_ddg_labels/descriptions.jsonl --description-model claude-haiku-5-5 \
         --label-sets llm --limit 5 --out results/m4_pilot.csv
+
+Claude is called through mac/claude_cli.py (`claude -p`) behind mac/zen_common.CachingLLMClient, the
+same client the description generator uses: SQLite cache, retries and token counts.
 
 For each query, BM25 ranks the query's datasets and the top k go to the agent. The final
 ranking is the agent's order for the top k, then the rest in BM25 order. A BM25-only row
@@ -18,13 +22,16 @@ import argparse
 import csv
 import json
 import statistics
+import sys
 import warnings
 from pathlib import Path
 
 warnings.filterwarnings("ignore", message="transformers and torch not available")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "mac"))
+import zen_common as zc  # noqa: E402
+from claude_cli import ClaudeCLIClient  # noqa: E402
 
 from agentic.agent import CONDITIONS, AgentResult, RerankAgent  # noqa: E402
-from agentic.claude_client import ClaudeCLIClient, ClaudeCLIError  # noqa: E402
 from agentic.data import LABEL_SETS, load  # noqa: E402
 from agentic.first_stage import VARIANTS, BM25Ranker, doc_texts, ndcg  # noqa: E402
 
@@ -82,6 +89,8 @@ def main() -> None:
     ap.add_argument("--label-sets", default=",".join(LABEL_SETS))
     ap.add_argument("--variant", default="original", choices=VARIANTS)
     ap.add_argument("--descriptions", type=Path)
+    ap.add_argument("--description-model", help="model to use when the descriptions file has several")
+    ap.add_argument("--effort", default="low", help="--effort passed to Claude Code ('' = default)")
     ap.add_argument("--levels", type=Path, default=Path("results/levels.jsonl"))
     ap.add_argument("--k", type=int, default=20)
     ap.add_argument("--limit", type=int, help="first N queries per label set (pilot)")
@@ -98,12 +107,14 @@ def main() -> None:
         raise SystemExit(f"unknown conditions {unknown}")
 
     bench = load()
-    texts, desc_model = doc_texts(bench, args.variant, args.descriptions)
+    texts, desc_model = doc_texts(bench, args.variant, args.descriptions, args.description_model)
     ranker = BM25Ranker(bench, texts)
     levels = load_levels(args.levels)
     level_sources = next(iter(levels.values()))["sources"]
-    agent = RerankAgent(ClaudeCLIClient(str(args.cache)), args.model, max_turns=args.max_turns,
-                        max_expands=args.max_expands, max_tokens=args.max_tokens)
+    llm = zc.CachingLLMClient(ClaudeCLIClient(effort=args.effort or None), str(args.cache), send_temperature=False,
+                              max_retries=2)
+    agent = RerankAgent(llm, args.model, max_turns=args.max_turns, max_expands=args.max_expands,
+                        max_tokens=args.max_tokens)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -120,6 +131,7 @@ def main() -> None:
                             "k": args.k, "n_docs": len(universe), "n_relevant": n_relevant,
                             "recall_at_k": round(sum(grades.get(d, 0) > 0 for d in top) / n_relevant, 4),
                             "variant": args.variant, "description_model": desc_model or "",
+                            "effort": args.effort or "default",
                             "levels_L2": level_sources["L2"], "levels_L3_profile": level_sources["L3_profile"]}
 
                     rows.append({**base, "condition": "a_bm25", **ndcg_scores(bm25, grades, universe)})
@@ -139,7 +151,7 @@ def main() -> None:
                         print(f"{label_set} {qid} {cond:11s} ndcg@10={rows[-1]['ndcg@10']:.3f} "
                               f"tok={res.usage['total_tokens']:6d} turns={res.turns} exp={res.expands} "
                               f"fb={res.fallback}", flush=True)
-        except ClaudeCLIError as e:
+        except (zc.FatalAPIError, zc.RetriesExhausted) as e:
             print(f"stopped: {e}  (finished calls are cached; re-run to continue)")
         finally:
             if rows:

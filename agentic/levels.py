@@ -3,12 +3,12 @@
     L0  title + first sentence of the description
     L1  publisher, size, column names (+ topic when generated descriptions are given)
     L2  full description (the generated one when given, else the original)
-    L3  full dataset card (+ profile and sample rows when --source is given)
+    L3  full dataset card: the L2 description plus columns (+ profile and sample rows when --source is given)
 
 Each row records which inputs were used, so results show what the agent saw.
 
     python -m agentic.levels --out results/levels.jsonl [--source ntcir_ddg_intermediate.zip]
-                             [--descriptions descriptions.jsonl]
+        [--descriptions ntcir_ddg_labels/descriptions.jsonl --description-model claude-haiku-5-5]
 """
 
 from __future__ import annotations
@@ -67,8 +67,8 @@ def build(ds: Dataset, table: dict | None, generated: dict | None) -> dict:
         "L0": f"{clip(ds.title, 150)} — {first_sentence(ufd or ds.description) or '(no description)'}",
         "L1": level_1(ds, topic),
         "L2": description or "(no description)",
-        "L3": card("Dataset", {"title": ds.title, "publisher": ds.publisher, "description": ds.description}, table),
-        "sources": {"L1_topic": bool(topic), "L2": "ufd" if ufd else "original",
+        "L3": card("Dataset", {"title": ds.title, "publisher": ds.publisher, "description": ufd or ds.description}, table),
+        "sources": {"L1_topic": bool(topic), "L2": f"ufd:{generated.get('model', '?')}" if ufd else "original",
                     "L3_profile": has_profile},
     }
 
@@ -77,12 +77,13 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--source", type=Path, help="zip or folder with profiled tables")
     ap.add_argument("--descriptions", type=Path, help="generated descriptions (jsonl)")
+    ap.add_argument("--description-model", help="model to use when the descriptions file has several")
     ap.add_argument("--out", type=Path, default=Path("results/levels.jsonl"))
     args = ap.parse_args()
 
     bench = load()
     tables = load_source(Source(args.source))[2] if args.source else {}
-    generated = load_generated(args.descriptions)[0] if args.descriptions else {}
+    generated = load_generated(args.descriptions, args.description_model)[0] if args.descriptions else {}
     rows = [build(ds, tables.get(d), generated.get(d)) for d, ds in sorted(bench.datasets.items())]
 
     args.out.parent.mkdir(parents=True, exist_ok=True)

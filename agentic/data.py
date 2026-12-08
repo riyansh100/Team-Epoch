@@ -90,20 +90,20 @@ def load(labels_dir: Path = LABELS_DIR) -> Benchmark:
     return Benchmark(queries=queries, datasets=datasets, grades=grades, dropped=dropped)
 
 
-def load_generated(path: Path) -> tuple[dict[str, dict], str]:
+def load_generated(path: Path, model: str | None = None) -> tuple[dict[str, dict], str]:
     """Generated descriptions by dataset id, and the model that wrote them.
 
     Rows with an error are skipped; a later row for the same id replaces an earlier one.
-    Files that mix models are rejected.
+    A file with several models (like ntcir_ddg_labels/descriptions.jsonl) needs `model` to pick one.
     """
     rows: dict[str, dict] = {}
     with open(path, encoding="utf-8") as f:
         for line in f:
             if line.strip():
                 row = json.loads(line)
-                if not row.get("error"):
-                    rows[row["id"]] = row
+                if not row.get("error") and (model is None or row.get("model") == model):
+                    rows[row.get("doc_id") or row["id"]] = row
     models = {r["model"] for r in rows.values()}
     if len(models) != 1:
-        raise ValueError(f"{path}: expected descriptions from one model, found {models or 'none'}")
+        raise ValueError(f"{path}: expected descriptions from one model, found {models or 'none'}; pick one with model")
     return rows, models.pop()

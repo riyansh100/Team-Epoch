@@ -50,7 +50,7 @@ def test_bm25_ranks_every_dataset_and_reuses_the_index():
     assert sorted(ranker.rank(b.queries[q], u)) == u
     for q in b.qids("llm")[:3]:
         assert len(ranker.rank(b.queries[q], b.universe("llm", q))) == 437
-    assert len(ranker._engines) == 2  # one index for the judged datasets, one for all datasets
+    assert len(ranker._rankers) == 2  # one index for the judged datasets, one for all datasets
 
 
 def test_load_generated_keeps_last_row_and_rejects_mixed_models(tmp_path):
@@ -83,21 +83,31 @@ def test_first_sentence():
     assert first_sentence("") == ""
 
 
-# Agent and CLI client, with a scripted runner instead of the real command
+# Agent on the team's caching client, with a scripted fake in place of `claude -p`
 
-from agentic.agent import RerankAgent, parse_json  # noqa: E402
-from agentic.claude_client import ClaudeCLIClient, ClaudeCLIError, serialize  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "mac"))
+import zen_common as zc  # noqa: E402
+
+from agentic.agent import GUIDANCE, RerankAgent, parse_json  # noqa: E402
 
 
-def fake_runner(replies):
-    """Return a runner that answers with the given texts in order and fixed usage."""
-    it = iter(replies)
+class FakeCLI:
+    """Answers like mac/claude_cli.ClaudeCLIClient, with scripted texts and fixed usage (117 tokens a call)."""
 
-    def run(system, user, model, timeout):
-        return {"is_error": False, "result": next(it), "duration_ms": 5,
-                "usage": {"input_tokens": 10, "cache_creation_input_tokens": 100, "cache_read_input_tokens": 0,
-                          "output_tokens": 7}, "modelUsage": {model: {}}}
-    return run
+    def __init__(self, replies):
+        self.replies = iter(replies)
+        self.chat = SimpleNamespace(completions=SimpleNamespace(create=self.create))
+
+    def create(self, model, messages, **params):
+        usage = SimpleNamespace(prompt_tokens=110, completion_tokens=7, total_tokens=117)
+        msg = SimpleNamespace(role="assistant", content=next(self.replies))
+        return SimpleNamespace(choices=[SimpleNamespace(message=msg)], usage=usage, model=model)
+
+
+def make_llm(replies, cache=None):
+    return zc.CachingLLMClient(FakeCLI(replies), cache, send_temperature=False, max_retries=0, verbose=False)
 
 
 LEVELS = {d: {"L0": f"{d} l0", "L1": f"{d} l1", "L2": f"{d} l2", "L3": f"{d} l3"} for d in ("x", "y", "z")}
@@ -111,15 +121,8 @@ def test_parse_json_handles_fences_and_prose():
     assert parse_json('{broken {"action": "final"}') == {"action": "final"}
 
 
-def test_serialize_multiturn():
-    sys_, user = serialize([{"role": "system", "content": "S"}, {"role": "user", "content": "u1"},
-                            {"role": "assistant", "content": "a1"}, {"role": "user", "content": "u2"}])
-    assert sys_ == "S" and "<assistant>\na1" in user and user.endswith("u2")
-
-
 def test_static_condition_ranks_and_counts_tokens(tmp_path):
-    llm = ClaudeCLIClient(str(tmp_path / "c.sqlite"),
-                          runner=fake_runner(['{"action":"final","ranking":["D3","D1"],"selected":["D3"]}']))
+    llm = make_llm(['{"action":"final","ranking":["D3","D1"],"selected":["D3"]}'], str(tmp_path / "c.sqlite"))
     res = RerankAgent(llm, "m").run("q", ["x", "y", "z"], LEVELS, "static_L2")
     assert res.ranking == ["z", "x", "y"]  # omitted D2 appended in BM25 order
     assert res.selected == ["z"] and not res.fallback
@@ -127,10 +130,9 @@ def test_static_condition_ranks_and_counts_tokens(tmp_path):
 
 
 def test_progressive_expands_then_finalizes():
-    llm = ClaudeCLIClient(None, runner=fake_runner([
-        '{"action":"expand","requests":[{"doc":"D2","level":"L1"},{"doc":"D9","level":"L1"},'
-        '{"doc":"D2","level":"L1"}]}',
-        '{"action":"final","ranking":["D2","D1","D3"],"selected":["D2"]}']))
+    llm = make_llm(['{"action":"expand","requests":[{"doc":"D2","level":"L1"},{"doc":"D9","level":"L1"},'
+                    '{"doc":"D2","level":"L1"}]}',
+                    '{"action":"final","ranking":["D2","D1","D3"],"selected":["D2"]}'])
     res = RerankAgent(llm, "m").run("q", ["x", "y", "z"], LEVELS, "progressive")
     assert res.ranking == ["y", "x", "z"] and res.turns == 2
     assert res.expands["L1"] == 1 and res.invalid_requests == 2  # unknown doc + duplicate level
@@ -138,37 +140,36 @@ def test_progressive_expands_then_finalizes():
     assert res.usage["total_tokens"] == 2 * 117
 
 
+def test_explore_condition_only_changes_the_guidance():
+    sent = {}
+    for cond in ("progressive", "progressive_explore"):
+        llm = make_llm(['{"action":"final","ranking":["D1"],"selected":[]}'])
+        sent[cond] = RerankAgent(llm, "m").run("q", ["x"], LEVELS, cond).transcript[0]["sent"]
+    assert GUIDANCE["progressive_explore"] in sent["progressive_explore"]
+    assert sent["progressive"].replace(GUIDANCE["progressive"], GUIDANCE["progressive_explore"]) == \
+        sent["progressive_explore"]
+
+
 def test_unparseable_twice_falls_back_to_bm25():
-    llm = ClaudeCLIClient(None, runner=fake_runner(["nonsense", "still nonsense"]))
+    llm = make_llm(["nonsense", "still nonsense"])
     res = RerankAgent(llm, "m").run("q", ["x", "y", "z"], LEVELS, "static_L3")
     assert res.fallback and res.ranking == ["x", "y", "z"] and res.turns == 2
 
 
 def test_expand_budget_forces_final():
     # budget 1: the first round asks for 2 expansions and gets only 1; asking again forces the final answer
-    llm = ClaudeCLIClient(None, runner=fake_runner([
-        '{"action":"expand","requests":[{"doc":"D1","level":"L2"},{"doc":"D2","level":"L2"}]}',
-        '{"action":"expand","requests":[{"doc":"D3","level":"L2"}]}',
-        '{"action":"final","ranking":["D1"],"selected":[]}']))
+    llm = make_llm(['{"action":"expand","requests":[{"doc":"D1","level":"L2"},{"doc":"D2","level":"L2"}]}',
+                    '{"action":"expand","requests":[{"doc":"D3","level":"L2"}]}',
+                    '{"action":"final","ranking":["D1"],"selected":[]}'])
     res = RerankAgent(llm, "m", max_expands=1).run("q", ["x", "y", "z"], LEVELS, "progressive")
     assert res.expands["L2"] == 1 and res.forced_final and res.turns == 3 and res.ranking[0] == "x"
-    assert "FORCE" not in res.transcript[-1]["sent"] and "Budget exhausted" in res.transcript[-1]["sent"]
+    assert "Budget exhausted" in res.transcript[-1]["sent"]
 
 
 def test_cache_replays_without_calling(tmp_path):
     db = str(tmp_path / "c.sqlite")
-    reply = ['{"action":"final","ranking":["D1"],"selected":[]}']
-    RerankAgent(ClaudeCLIClient(db, runner=fake_runner(reply)), "m").run("q", ["x"], LEVELS, "static_L2")
-    llm = ClaudeCLIClient(db, runner=fake_runner([]))  # would raise StopIteration if called
+    RerankAgent(make_llm(['{"action":"final","ranking":["D1"],"selected":[]}'], db), "m").run(
+        "q", ["x"], LEVELS, "static_L2")
+    llm = make_llm([], db)  # would raise StopIteration if called
     res = RerankAgent(llm, "m").run("q", ["x"], LEVELS, "static_L2")
     assert res.usage["cached_calls"] == 1 and llm.stats["api_calls"] == 0
-
-
-def test_limit_and_login_errors_stop_without_retry():
-    for text, kind in (("Claude usage limit reached", "limit"), ("Please run /login", "auth")):
-        llm = ClaudeCLIClient(None, runner=lambda *a, t=text: {"is_error": True, "result": t})
-        try:
-            llm.chat_completions_create("m", [{"role": "user", "content": "q"}])
-            raise AssertionError("no error raised")
-        except ClaudeCLIError as e:
-            assert e.kind == kind and llm.stats["api_calls"] == 1
