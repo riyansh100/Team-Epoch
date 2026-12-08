@@ -72,10 +72,13 @@ def test_levels_partial_build():
     ds = next(iter(b.datasets.values()))
     lv = build(ds, None, None)
     assert lv["L0"].startswith(ds.title[:20])
-    assert lv["sources"] == {"L1_topic": False, "L2": "original", "L3_profile": False}
+    assert lv["sources"] == {"L0": "original", "L1_topic": False, "L2": "original", "L3_profile": False}
     gen = {"ufd": "A short UFD. Second sentence.", "topic": "Public Health"}
     lv = build(ds, None, gen)
     assert "A short UFD." in lv["L0"] and "Topic: Public Health" in lv["L1"] and lv["L2"] == gen["ufd"]
+    assert lv["sources"]["L0"] == "ufd"
+    lv = build(ds, None, gen, l0_source="original")
+    assert "A short UFD." not in lv["L0"] and lv["sources"]["L0"] == "original" and lv["L2"] == gen["ufd"]
 
 
 def test_first_sentence():
