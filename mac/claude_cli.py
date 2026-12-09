@@ -53,7 +53,8 @@ class _Completions:
 
 
 class ClaudeCLIClient:
-    def __init__(self, effort: str | None = "low", timeout: int = 300, binary: str = "claude") -> None:
+    def __init__(self, effort: str | None = "low", timeout: int = 300,
+                 binary: str = os.environ.get("CLAUDE_BIN", "claude")) -> None:
         self.effort, self.timeout, self.binary = effort, timeout, binary
         self.chat = SimpleNamespace(completions=_Completions(self))
         self.env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
@@ -70,7 +71,7 @@ class ClaudeCLIClient:
         system, user = to_prompt(messages)
         try:
             p = subprocess.run(self.command(model, system), input=user, capture_output=True, text=True,
-                               timeout=self.timeout, env=self.env)
+                               encoding="utf-8", errors="replace", timeout=self.timeout, env=self.env)
         except subprocess.TimeoutExpired as e:
             raise ClaudeCLIError("timeout", f"no answer within {self.timeout}s") from e
         try:
