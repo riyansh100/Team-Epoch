@@ -1,0 +1,3 @@
+retriever,variant,attributes,geography,granularity,time
+BM25,Original,0.6444,0.6489,0.875,0.775
+BM25,Original+cols,0.6111,0.7128,0.875,0.825

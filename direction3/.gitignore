@@ -1,0 +1,24 @@
+# Raw ACORDAR dump (3.8 GB) and other local inputs: download them, see README
+acordar_raw/
+acordar-files.zip
+ACORDAR-2/
+*.zip
+
+# Local environments, caches, scratch
+.venv*/
+__pycache__/
+*.orig-*
+*.log
+*.tmp
+~$*
+repro/
+
+# LLM cache and intermediate tables (re-creatable)
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+acordar/out136/tables.jsonl
+acordar/out136/descriptions/run.log
+
+# Keep the ACORDAR UFD/SFD descriptions used in the results (the root .gitignore drops descriptions*.jsonl)
+!acordar/out136/descriptions/descriptions.jsonl
