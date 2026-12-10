@@ -52,7 +52,7 @@ NDCG@10 (95% bootstrap interval) and mean agent tokens per query. Source: `resul
 
 ## Results: hard-negative pools
 
-Benchmark from the Direction 3 branch (`direction3/out/benchmark_strict`, commit `c51c440`): 18 queries, 45 pairs of a relevant table and a *hard negative* (same topic, but wrong attributes, time period or granularity). LLM labels only. Pair accuracy is the share of pairs where the relevant table ranks above its hard negative. Source: `results/m4_hardneg_summary.csv`, `_by_type.csv`, `_paired.csv`.
+Benchmark from Direction 3 (`direction3/out/benchmark_strict`, unchanged since commit `c51c440`, where it was run): 18 queries, 45 pairs of a relevant table and a *hard negative* (same topic, but wrong attributes, time period or granularity). LLM labels only. Pair accuracy is the share of pairs where the relevant table ranks above its hard negative. Source: `results/m4_hardneg_summary.csv`, `_by_type.csv`, `_paired.csv`.
 
 | Condition | Pair accuracy | Attributes (34) | Time (8) | Granularity (3) | NDCG@10 | Tokens/query | Queries with any expansion |
 |---|---|---|---|---|---|---|---|
@@ -73,7 +73,7 @@ A one-line summary is enough for the agent to find the right topic, but not to c
 
 ## Reproduce
 
-Requires Python 3.10–3.12, `pip install -r requirements-mac.txt`, a logged-in Claude Code CLI, the generated descriptions in `ntcir_ddg_labels/descriptions.jsonl`, and for hard negatives a checkout of the Direction 3 branch.
+Requires Python 3.10–3.12, `pip install -r requirements-mac.txt`, a logged-in Claude Code CLI, the generated descriptions in `ntcir_ddg_labels/descriptions.jsonl`.
 
 ```bash
 python -m agentic.levels                                   # results/levels.jsonl
@@ -83,7 +83,7 @@ python -m agentic.run_eval $COMMON --label-sets llm,human --conditions static_L2
 python -m agentic.analyze results/m4_results.csv --out results/m4_summary.csv
 python -m agentic.plot results/m4_summary.csv --out results/m4_tokens_vs_ndcg.png
 
-BENCH=<direction3 checkout>/direction3/out/benchmark_strict
+BENCH=direction3/out/benchmark_strict
 python -m agentic.run_hardneg --bench $BENCH $COMMON --out results/m4_hardneg.csv
 python -m agentic.analyze_hardneg
 pytest tests/test_agentic.py
