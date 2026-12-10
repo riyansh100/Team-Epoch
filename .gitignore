@@ -10,3 +10,4 @@ results/levels*.jsonl
 !ntcir_ddg_labels/descriptions.jsonl
 .DS_Store
 results/dsebench/
+*.sqlite-*
