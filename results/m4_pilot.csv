@@ -1,0 +1,21 @@
+method,model,label_set,qid,query,k,n_docs,n_relevant,recall_at_k,variant,description_model,levels_L2,levels_L3_profile,condition,ndcg@5,ndcg@10,sel_n,sel_precision,sel_recall,turns,calls,cached_calls,prompt_tokens,completion_tokens,total_tokens,latency_s,expands_L1,expands_L2,expands_L3,invalid_requests,fallback,forced_final
+m4,,llm,DS1-E-0005,births by month,20,437,9,0.7778,original,,original,False,a_bm25,0.6109,0.5566,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-0005,births by month,20,437,9,0.7778,original,,original,False,static_L2,1.0,0.9299,2,1.0,0.2222,1,1,0,6683,580,7263,3.722,0,0,0,0,False,False
+m4,claude-haiku-5-5,llm,DS1-E-0005,births by month,20,437,9,0.7778,original,,original,False,static_L3,1.0,0.9295,4,1.0,0.4444,1,1,0,8938,788,9726,4.526,0,0,0,0,False,False
+m4,claude-haiku-5-5,llm,DS1-E-0005,births by month,20,437,9,0.7778,original,,original,False,progressive,1.0,0.9308,2,1.0,0.2222,1,1,0,2450,620,3070,3.95,0,0,0,0,False,False
+m4,,llm,DS1-E-0013,us populous generation,20,437,3,0.0,original,,original,False,a_bm25,0.0,0.0,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-0013,us populous generation,20,437,3,0.0,original,,original,False,static_L2,0.0,0.0,1,0.0,0.0,1,1,0,5933,887,6820,5.59,0,0,0,0,False,False
+m4,claude-haiku-5-5,llm,DS1-E-0013,us populous generation,20,437,3,0.0,original,,original,False,static_L3,0.0,0.0,0,,0.0,1,1,0,13273,727,14000,5.283,0,0,0,0,False,False
+m4,claude-haiku-5-5,llm,DS1-E-0013,us populous generation,20,437,3,0.0,original,,original,False,progressive,0.0,0.0,1,0.0,0.0,1,1,0,2483,697,3180,4.54,0,0,0,0,False,False
+m4,,llm,DS1-E-0019,employees by occupation,20,437,7,0.5714,original,,original,False,a_bm25,0.2773,0.4143,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-0019,employees by occupation,20,437,7,0.5714,original,,original,False,static_L2,0.8688,0.7041,4,1.0,0.5714,1,1,0,3274,722,3996,4.966,0,0,0,0,False,False
+m4,claude-haiku-5-5,llm,DS1-E-0019,employees by occupation,20,437,7,0.5714,original,,original,False,static_L3,0.8688,0.7041,4,1.0,0.5714,1,1,0,6318,637,6955,4.108,0,0,0,0,False,False
+m4,claude-haiku-5-5,llm,DS1-E-0019,employees by occupation,20,437,7,0.5714,original,,original,False,progressive,0.8688,0.7041,4,1.0,0.5714,1,1,0,2531,635,3166,4.161,0,0,0,0,False,False
+m4,,llm,DS1-E-0037,salary difference regular associate nurses,20,437,4,1.0,original,,original,False,a_bm25,0.5143,0.6534,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-0037,salary difference regular associate nurses,20,437,4,1.0,original,,original,False,static_L2,1.0,1.0,4,1.0,1.0,1,1,0,4597,802,5399,5.248,0,0,0,0,False,False
+m4,claude-haiku-5-5,llm,DS1-E-0037,salary difference regular associate nurses,20,437,4,1.0,original,,original,False,static_L3,1.0,1.0,4,1.0,1.0,1,1,0,9132,916,10048,5.206,0,0,0,0,False,False
+m4,claude-haiku-5-5,llm,DS1-E-0037,salary difference regular associate nurses,20,437,4,1.0,original,,original,False,progressive,1.0,1.0,4,1.0,1.0,1,1,0,2500,800,3300,5.117,0,0,0,0,False,False
+m4,,llm,DS1-E-0044,population distribution depression patients,20,437,2,0.0,original,,original,False,a_bm25,0.0,0.0,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-0044,population distribution depression patients,20,437,2,0.0,original,,original,False,static_L2,0.0,0.0,1,0.0,0.0,1,1,0,3857,838,4695,4.98,0,0,0,0,False,False
+m4,claude-haiku-5-5,llm,DS1-E-0044,population distribution depression patients,20,437,2,0.0,original,,original,False,static_L3,0.0,0.0,1,0.0,0.0,1,1,0,8781,563,9344,3.613,0,0,0,0,False,False
+m4,claude-haiku-5-5,llm,DS1-E-0044,population distribution depression patients,20,437,2,0.0,original,,original,False,progressive,0.0,0.0,1,0.0,0.0,1,1,0,2507,681,3188,3.837,0,0,0,0,False,False

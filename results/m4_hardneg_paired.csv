@@ -1,0 +1,25 @@
+condition,vs,metric,n,mean_diff,wins,losses,p
+static_L2,a_bm25,ndcg@10,18,0.1503,13,4,0.0029
+static_L2,a_bm25,hn_top1,18,0.0,0,0,1.0
+static_L2,a_bm25,hn_above_pos,18,0.0,1,1,1.0
+static_L2,a_bm25,pair_acc (per pair),45,0.1333,8,2,0.1183
+progressive,a_bm25,ndcg@10,18,0.1413,13,5,0.0018
+progressive,a_bm25,hn_top1,18,0.0,0,0,1.0
+progressive,a_bm25,hn_above_pos,18,-0.0556,0,1,1.0
+progressive,a_bm25,pair_acc (per pair),45,-0.0222,6,7,1.0
+progressive_explore,a_bm25,ndcg@10,18,0.1418,12,5,0.0045
+progressive_explore,a_bm25,hn_top1,18,0.0,0,0,1.0
+progressive_explore,a_bm25,hn_above_pos,18,-0.0556,0,1,1.0
+progressive_explore,a_bm25,pair_acc (per pair),45,0.0444,7,5,0.7728
+a_bm25,static_L2,ndcg@10,18,-0.1503,4,13,0.0029
+a_bm25,static_L2,hn_top1,18,0.0,0,0,1.0
+a_bm25,static_L2,hn_above_pos,18,0.0,1,1,1.0
+a_bm25,static_L2,pair_acc (per pair),45,-0.1333,2,8,0.1183
+progressive,static_L2,ndcg@10,18,-0.009,7,10,0.7757
+progressive,static_L2,hn_top1,18,0.0,0,0,1.0
+progressive,static_L2,hn_above_pos,18,-0.0556,0,1,1.0
+progressive,static_L2,pair_acc (per pair),45,-0.1556,1,8,0.0378
+progressive_explore,static_L2,ndcg@10,18,-0.0086,6,10,0.8249
+progressive_explore,static_L2,hn_top1,18,0.0,0,0,1.0
+progressive_explore,static_L2,hn_above_pos,18,-0.0556,0,1,1.0
+progressive_explore,static_L2,pair_acc (per pair),45,-0.0889,1,5,0.2189

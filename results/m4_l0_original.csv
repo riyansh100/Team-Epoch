@@ -1,0 +1,129 @@
+method,model,label_set,qid,query,k,n_docs,n_relevant,recall_at_k,variant,description_model,effort,levels_L2,levels_L3_profile,condition,ndcg@5,ndcg@10,sel_n,sel_precision,sel_recall,turns,calls,cached_calls,prompt_tokens,completion_tokens,total_tokens,latency_s,expands_L1,expands_L2,expands_L3,invalid_requests,fallback,forced_final
+m4,,llm,DS1-E-0005,births by month,20,437,9,0.7778,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.9521,0.8531,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-0005,births by month,20,437,9,0.7778,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,1.0,0.8963,2,1.0,0.2222,1,1,0,2426,572,2998,8.516,0,0,0,0,False,False
+m4,,llm,DS1-E-0013,us populous generation,20,437,3,0.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.0,0.0,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-0013,us populous generation,20,437,3,0.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.0,0.0,1,0.0,0.0,1,1,0,2333,702,3035,4.624,0,0,0,0,False,False
+m4,,llm,DS1-E-0019,employees by occupation,20,437,7,0.8571,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.8688,0.7836,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-0019,employees by occupation,20,437,7,0.8571,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,1.0,0.8105,5,1.0,0.7143,1,1,0,2487,443,2930,2.896,0,0,0,0,False,False
+m4,,llm,DS1-E-0037,salary difference regular associate nurses,20,437,4,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.5585,0.8207,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-0037,salary difference regular associate nurses,20,437,4,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,1.0,1.0,4,1.0,1.0,1,1,0,2363,555,2918,3.404,0,0,0,0,False,False
+m4,,llm,DS1-E-0044,population distribution depression patients,20,437,2,0.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.0,0.0,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-0044,population distribution depression patients,20,437,2,0.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.0,0.0,1,0.0,0.0,1,1,0,2232,461,2693,3.21,0,0,0,0,False,False
+m4,,llm,DS1-E-0045,recent gender birth rate in us,20,437,12,0.5833,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.0,0.209,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-0045,recent gender birth rate in us,20,437,12,0.5833,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,1.0,0.7126,3,1.0,0.25,1,1,0,2577,552,3129,3.623,0,0,0,0,False,False
+m4,,llm,DS1-E-0049,united states births and deaths per second,20,437,9,0.6667,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.3392,0.3799,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-0049,united states births and deaths per second,20,437,9,0.6667,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.7227,0.5792,1,1.0,0.1111,1,1,0,2533,424,2957,3.251,0,0,0,0,False,False
+m4,,llm,DS1-E-0054,vacant houses us,20,437,10,0.9,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,1.0,0.863,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-0054,vacant houses us,20,437,10,0.9,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,1.0,0.9364,4,1.0,0.4,1,1,0,2257,454,2711,3.452,0,0,0,0,False,False
+m4,,llm,DS1-E-0061,2010 traffic offense arrests,20,437,10,0.8,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.6628,0.6038,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-0061,2010 traffic offense arrests,20,437,10,0.8,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,1.0,0.8107,2,1.0,0.2,1,1,0,2295,626,2921,3.636,0,0,0,0,False,False
+m4,,llm,DS1-E-0068,us unmarried people increasing,20,437,5,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,1.0,1.0,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-0068,us unmarried people increasing,20,437,5,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,1.0,1.0,5,1.0,1.0,1,1,0,2552,628,3180,3.942,0,0,0,0,False,False
+m4,,llm,DS1-E-0078,percentage college graduates us,20,437,3,0.6667,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.1815,0.338,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-0078,percentage college graduates us,20,437,3,0.6667,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.5307,0.5307,0,,0.0,1,1,0,2416,508,2924,3.741,0,0,0,0,False,False
+m4,,llm,DS1-E-1004,average retirement allowance companies,20,437,3,0.6667,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.2021,0.3693,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-1004,average retirement allowance companies,20,437,3,0.6667,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.7654,0.7654,2,1.0,0.6667,1,1,0,2646,471,3117,3.341,0,0,0,0,False,False
+m4,,llm,DS1-E-1005,annual municipality budgets,20,437,8,0.875,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.8726,0.8042,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-1005,annual municipality budgets,20,437,8,0.875,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.9445,0.9128,7,1.0,0.875,1,1,0,2305,515,2820,3.391,0,0,0,0,False,False
+m4,,llm,DS1-E-1020,crime statistics by state,20,437,20,0.55,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.4913,0.6004,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-1020,crime statistics by state,20,437,20,0.55,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,1.0,0.9306,0,,0.0,1,1,0,2297,456,2753,3.276,0,0,0,0,False,False
+m4,,llm,DS1-E-1027,cram school rates by school year,20,437,1,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.6309,0.6309,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-1027,cram school rates by school year,20,437,1,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.0,0.0,0,,0.0,1,1,0,2401,322,2723,2.577,0,0,0,0,False,False
+m4,,llm,DS1-E-1048,children die united states year,20,437,17,0.1765,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.0,0.1561,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-1048,children die united states year,20,437,17,0.1765,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.6652,0.5292,1,1.0,0.0588,1,1,0,2669,447,3116,3.223,0,0,0,0,False,False
+m4,,llm,DS1-E-1057,year most children born,20,437,12,0.0833,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.1016,0.0808,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-1057,year most children born,20,437,12,0.0833,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.161,0.1281,1,1.0,0.0833,1,1,0,2496,494,2990,3.163,0,0,0,0,False,False
+m4,,llm,DS1-E-1059,common cause death,20,437,15,0.8667,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.7739,0.8262,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-1059,common cause death,20,437,15,0.8667,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,1.0,0.9676,5,1.0,0.3333,1,1,0,2383,563,2946,3.92,0,0,0,0,False,False
+m4,,llm,DS1-E-1067,cause of death trauma patients,20,437,3,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.6714,0.8127,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-1067,cause of death trauma patients,20,437,3,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.7654,0.7654,2,1.0,0.6667,1,1,0,2474,626,3100,3.635,0,0,0,0,False,False
+m4,,llm,DS1-E-1068,university enrollment rate us,20,437,1,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.6309,0.6309,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-1068,university enrollment rate us,20,437,1,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,1.0,1.0,1,1.0,1.0,1,1,0,2451,337,2788,2.863,0,0,0,0,False,False
+m4,,llm,DS1-E-1073,cancer mortality rates,20,437,6,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,1.0,1.0,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-1073,cancer mortality rates,20,437,6,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.8732,0.9309,3,1.0,0.5,1,1,0,2461,602,3063,3.428,0,0,0,0,False,False
+m4,,llm,DS1-E-1077,annual budget us states,20,437,4,0.75,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.1681,0.2856,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-1077,annual budget us states,20,437,4,0.75,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.5654,0.5654,0,,0.0,1,1,0,2261,609,2870,3.999,0,0,0,0,False,False
+m4,,llm,DS1-E-1078,utilization ratio bus car graph,20,437,6,0.5,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.7227,0.6448,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-1078,utilization ratio bus car graph,20,437,6,0.5,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.0,0.0,0,,0.0,1,1,0,2187,311,2498,2.919,0,0,0,0,False,False
+m4,,llm,DS1-E-1085,number of police stations us,20,437,3,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.9469,0.9469,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-1085,number of police stations us,20,437,3,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.9469,0.9469,0,,0.0,1,1,0,1977,468,2445,3.281,0,0,0,0,False,False
+m4,,llm,DS1-E-1089,state commodity prices,20,437,5,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.8688,0.9758,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-1089,state commodity prices,20,437,5,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,1.0,1.0,5,1.0,1.0,1,1,0,2453,611,3064,4.062,0,0,0,0,False,False
+m4,,llm,DS1-E-1091,risk traffic death cyclists vs riders,20,437,11,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.8688,0.8512,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-1091,risk traffic death cyclists vs riders,20,437,11,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.7227,0.8201,3,1.0,0.2727,1,1,0,2823,663,3486,4.071,0,0,0,0,False,False
+m4,,llm,DS1-E-1096,company workers car public transportation popularity,20,437,5,0.6,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.3392,0.5543,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,llm,DS1-E-1096,company workers car public transportation popularity,20,437,5,0.6,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.5531,0.5531,0,,0.0,1,1,0,2281,384,2665,3.31,0,0,0,0,False,False
+m4,,human,DS1-E-0005,births by month,20,15,14,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.5958,0.7367,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0005,births by month,20,15,14,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.5958,0.7398,2,1.0,0.1429,1,1,0,2086,469,2555,3.383,0,0,0,0,False,False
+m4,,human,DS1-E-0013,us populous generation,20,11,8,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.2927,0.6365,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0013,us populous generation,20,11,8,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.7345,0.8967,0,,0.0,1,1,0,1669,364,2033,3.525,0,0,0,0,False,False
+m4,,human,DS1-E-0016,trend number police officer 1945,20,12,11,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.786,0.8611,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0016,trend number police officer 1945,20,12,11,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.786,0.8611,0,,0.0,1,1,0,1803,218,2021,2.169,0,0,0,0,False,False
+m4,,human,DS1-E-0019,employees by occupation,20,12,8,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.533,0.6855,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0019,employees by occupation,20,12,8,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.4125,0.6854,4,1.0,0.5,1,1,0,1921,434,2355,3.265,0,0,0,0,False,False
+m4,,human,DS1-E-0037,salary difference regular associate nurses,20,13,12,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.4611,0.7132,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0037,salary difference regular associate nurses,20,13,12,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.5177,0.5973,0,,0.0,1,1,0,1927,360,2287,3.258,0,0,0,0,False,False
+m4,,human,DS1-E-0044,population distribution depression patients,20,14,7,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.5087,0.6886,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0044,population distribution depression patients,20,14,7,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.7227,0.7552,1,1.0,0.1429,1,1,0,2207,378,2585,2.874,0,0,0,0,False,False
+m4,,human,DS1-E-0045,recent gender birth rate in us,20,15,11,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.3495,0.61,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0045,recent gender birth rate in us,20,15,11,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.7443,0.8181,0,,0.0,1,1,0,2016,627,2643,4.116,0,0,0,0,False,False
+m4,,human,DS1-E-0049,united states births and deaths per second,20,24,22,0.8182,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.3486,0.5399,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0049,united states births and deaths per second,20,24,22,0.8182,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.4307,0.5904,1,1.0,0.0455,1,1,0,2375,405,2780,2.885,0,0,0,0,False,False
+m4,,human,DS1-E-0051,mobile phone renewal rate,20,11,5,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.7227,0.9505,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0051,mobile phone renewal rate,20,11,5,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.5531,0.8753,0,,0.0,1,1,0,1705,307,2012,2.564,0,0,0,0,False,False
+m4,,human,DS1-E-0054,vacant houses us,20,14,11,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.5922,0.6916,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0054,vacant houses us,20,14,11,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.3938,0.6335,4,0.75,0.2727,1,1,0,2028,703,2731,4.69,0,0,0,0,False,False
+m4,,human,DS1-E-0055,number of factories us,20,10,10,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,1.0,1.0,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0055,number of factories us,20,10,10,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,1.0,1.0,0,,0.0,1,1,0,1760,191,1951,2.643,0,0,0,0,False,False
+m4,,human,DS1-E-0061,2010 traffic offense arrests,20,10,5,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.4469,0.6807,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0061,2010 traffic offense arrests,20,10,5,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.6399,0.8738,1,1.0,0.2,1,1,0,1555,341,1896,2.943,0,0,0,0,False,False
+m4,,human,DS1-E-0063,house rent statistics new york by decade,20,17,11,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.7522,0.659,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0063,house rent statistics new york by decade,20,17,11,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.4683,0.6077,0,,0.0,1,1,0,1913,386,2299,3.08,0,0,0,0,False,False
+m4,,human,DS1-E-0064,percentage of singles by state,20,15,7,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.1696,0.478,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0064,percentage of singles by state,20,15,7,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.3452,0.442,0,,0.0,1,1,0,2199,422,2621,2.729,0,0,0,0,False,False
+m4,,human,DS1-E-0065,percentage of americans with drivers license,20,11,7,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.4469,0.6111,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0065,percentage of americans with drivers license,20,11,7,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.4469,0.6111,0,,0.0,1,1,0,1923,182,2105,1.992,0,0,0,0,False,False
+m4,,human,DS1-E-0068,us unmarried people increasing,20,12,11,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.7345,0.8659,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0068,us unmarried people increasing,20,12,11,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,1.0,1.0,5,1.0,0.4545,1,1,0,1920,449,2369,3.722,0,0,0,0,False,False
+m4,,human,DS1-E-0077,documents products services preference age bracket,20,12,12,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,1.0,1.0,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0077,documents products services preference age bracket,20,12,12,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,1.0,1.0,11,1.0,0.9167,1,1,0,2291,657,2948,4.592,0,0,0,0,False,False
+m4,,human,DS1-E-0078,percentage college graduates us,20,10,7,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.3938,0.6217,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0078,percentage college graduates us,20,10,7,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.7979,0.8107,0,,0.0,1,1,0,1649,396,2045,3.015,0,0,0,0,False,False
+m4,,human,DS1-E-0095,difference crime rates highly low educated people,20,19,10,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.3452,0.5751,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-0095,difference crime rates highly low educated people,20,19,10,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.6844,0.7315,0,,0.0,1,1,0,2239,384,2623,3.565,0,0,0,0,False,False
+m4,,human,DS1-E-1004,average retirement allowance companies,20,26,6,0.8333,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.1312,0.3,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-1004,average retirement allowance companies,20,26,6,0.8333,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.6164,0.55,1,1.0,0.1667,1,1,0,2794,480,3274,3.34,0,0,0,0,False,False
+m4,,human,DS1-E-1005,annual municipality budgets,20,23,9,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.6992,0.5683,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-1005,annual municipality budgets,20,23,9,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.8539,0.828,6,0.8333,0.5556,1,1,0,2176,695,2871,4.247,0,0,0,0,False,False
+m4,,human,DS1-E-1020,crime statistics by state,20,39,16,0.5,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.214,0.2687,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-1020,crime statistics by state,20,39,16,0.5,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.5296,0.5469,0,,0.0,1,1,0,2272,500,2772,3.333,0,0,0,0,False,False
+m4,,human,DS1-E-1023,how many science students graduate school,20,10,6,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.6608,0.7983,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-1023,how many science students graduate school,20,10,6,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,1.0,1.0,0,,0.0,1,1,0,1668,429,2097,3.508,0,0,0,0,False,False
+m4,,human,DS1-E-1027,cram school rates by school year,20,13,7,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.6608,0.7967,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-1027,cram school rates by school year,20,13,7,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.7227,0.9326,0,,0.0,1,1,0,1763,325,2088,2.691,0,0,0,0,False,False
+m4,,human,DS1-E-1048,children die united states year,20,23,13,0.8462,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.4896,0.3703,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-1048,children die united states year,20,23,13,0.8462,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.8508,0.8872,2,1.0,0.1538,1,1,0,2539,409,2948,3.008,0,0,0,0,False,False
+m4,,human,DS1-E-1057,year most children born,20,32,12,0.75,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.3067,0.3243,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-1057,year most children born,20,32,12,0.75,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.5958,0.7418,0,,0.0,1,1,0,2418,476,2894,3.779,0,0,0,0,False,False
+m4,,human,DS1-E-1058,correspondence course high schools age group,20,16,7,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.6992,0.8341,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-1058,correspondence course high schools age group,20,16,7,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.8688,0.9764,0,,0.0,1,1,0,2031,380,2411,2.79,0,0,0,0,False,False
+m4,,human,DS1-E-1059,common cause death,20,20,18,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.7739,0.8207,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-1059,common cause death,20,20,18,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.9125,0.9831,4,1.0,0.2222,1,1,0,2172,376,2548,2.983,0,0,0,0,False,False
+m4,,human,DS1-E-1067,cause of death trauma patients,20,30,19,0.6316,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.2145,0.406,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-1067,cause of death trauma patients,20,30,19,0.6316,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.5177,0.5366,1,1.0,0.0526,1,1,0,2248,471,2719,2.871,0,0,0,0,False,False
+m4,,human,DS1-E-1068,university enrollment rate us,20,31,5,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.5531,0.894,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-1068,university enrollment rate us,20,31,5,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.786,0.9068,1,1.0,0.2,1,1,0,2519,354,2873,2.683,0,0,0,0,False,False
+m4,,human,DS1-E-1073,cancer mortality rates,20,28,5,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.8688,0.9896,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-1073,cancer mortality rates,20,28,5,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.8688,0.9668,4,1.0,0.8,1,1,0,2311,856,3167,4.889,0,0,0,0,False,False
+m4,,human,DS1-E-1077,annual budget us states,20,23,5,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.0,0.3409,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-1077,annual budget us states,20,23,5,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.3392,0.6463,1,1.0,0.2,1,1,0,2292,437,2729,3.287,0,0,0,0,False,False
+m4,,human,DS1-E-1078,utilization ratio bus car graph,20,20,10,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.2803,0.4235,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-1078,utilization ratio bus car graph,20,20,10,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.5177,0.5451,1,1.0,0.1,1,1,0,1889,320,2209,2.41,0,0,0,0,False,False
+m4,,human,DS1-E-1085,number of police stations us,20,26,10,0.7,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.5296,0.41,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-1085,number of police stations us,20,26,10,0.7,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.7227,0.5424,3,1.0,0.3,1,1,0,2042,820,2862,4.473,0,0,0,0,False,False
+m4,,human,DS1-E-1089,state commodity prices,20,20,6,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,1.0,1.0,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-1089,state commodity prices,20,20,6,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,1.0,1.0,3,1.0,0.5,1,1,0,2446,544,2990,3.414,0,0,0,0,False,False
+m4,,human,DS1-E-1091,risk traffic death cyclists vs riders,20,42,19,0.6842,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.4852,0.6432,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-1091,risk traffic death cyclists vs riders,20,42,19,0.6842,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.6312,0.7212,1,1.0,0.0526,1,1,0,2740,689,3429,4.268,0,0,0,0,False,False
+m4,,human,DS1-E-1096,company workers car public transportation popularity,20,16,7,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,a_bm25,0.4704,0.733,,,,,,,,,,,,,,,,
+m4,claude-haiku-5-5,human,DS1-E-1096,company workers car public transportation popularity,20,16,7,1.0,sfd,claude-haiku-5-5,low,ufd:claude-haiku-5-5,True,progressive,0.5531,0.8,0,,0.0,1,1,0,1785,457,2242,3.49,0,0,0,0,False,False
