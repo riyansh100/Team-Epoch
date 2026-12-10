@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv*/
+.ipynb_checkpoints/
+.pytest_cache/
+tests/.cache/
+*.sqlite
+descriptions*.jsonl
+!ntcir_ddg_labels/descriptions.jsonl
+.DS_Store
+results/dsebench/

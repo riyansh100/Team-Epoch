@@ -1,0 +1,151 @@
+setting,qrels,index,variant,vs,metric,mean_diff,wins,losses,p
+open,human,description only,Original+SFD,Original,ndcg@5,0.009,17,16,0.8742
+open,human,description only,Original+SFD,Original,ndcg@10,0.0279,17,17,0.5325
+open,human,description only,Original+SFD,Original,ndcg@20,0.0287,19,17,0.4857
+open,human,description only,Original+SFD,Original,recall@10,0.0253,15,12,0.5483
+open,human,description only,Original+SFD,Original,recall@100,0.0961,16,7,0.0471
+open,human,description only,SFD,Original,ndcg@5,-0.0456,13,19,0.4453
+open,human,description only,SFD,Original,ndcg@10,-0.005,17,17,0.9187
+open,human,description only,SFD,Original,ndcg@20,-0.0064,17,20,0.8835
+open,human,description only,SFD,Original,recall@10,0.0067,15,14,0.8793
+open,human,description only,SFD,Original,recall@100,0.064,15,10,0.2066
+open,human,description only,UFD,Original,ndcg@5,-0.0447,17,16,0.368
+open,human,description only,UFD,Original,ndcg@10,-0.0404,14,21,0.3386
+open,human,description only,UFD,Original,ndcg@20,-0.0587,15,20,0.1549
+open,human,description only,UFD,Original,recall@10,-0.0391,12,18,0.3465
+open,human,description only,UFD,Original,recall@100,-0.0402,10,15,0.3661
+open,human,title+description,Original+SFD,Original,ndcg@5,0.0111,18,15,0.8422
+open,human,title+description,Original+SFD,Original,ndcg@10,0.0069,18,17,0.88
+open,human,title+description,Original+SFD,Original,ndcg@20,0.0056,16,20,0.8969
+open,human,title+description,Original+SFD,Original,recall@10,-0.0225,14,16,0.6649
+open,human,title+description,Original+SFD,Original,recall@100,0.0441,11,7,0.272
+open,human,title+description,SFD,Original,ndcg@5,-0.0201,15,18,0.7284
+open,human,title+description,SFD,Original,ndcg@10,-0.012,17,18,0.8152
+open,human,title+description,SFD,Original,ndcg@20,-0.0212,16,20,0.641
+open,human,title+description,SFD,Original,recall@10,-0.0301,14,17,0.5738
+open,human,title+description,SFD,Original,recall@100,0.0099,10,9,0.8158
+open,human,title+description,UFD,Original,ndcg@5,-0.0179,16,17,0.7175
+open,human,title+description,UFD,Original,ndcg@10,-0.0339,15,21,0.3748
+open,human,title+description,UFD,Original,ndcg@20,-0.0444,14,22,0.2569
+open,human,title+description,UFD,Original,recall@10,-0.0471,12,17,0.2355
+open,human,title+description,UFD,Original,recall@100,-0.0401,7,13,0.2675
+open,human+llm,description only,Original+SFD,Original,ndcg@5,0.0456,20,15,0.4532
+open,human+llm,description only,Original+SFD,Original,ndcg@10,0.0711,20,15,0.1436
+open,human+llm,description only,Original+SFD,Original,ndcg@20,0.0709,21,15,0.1255
+open,human+llm,description only,Original+SFD,Original,recall@10,0.0576,18,11,0.1674
+open,human+llm,description only,Original+SFD,Original,recall@100,0.1404,22,8,0.0057
+open,human+llm,description only,SFD,Original,ndcg@5,-0.0001,17,17,0.9979
+open,human+llm,description only,SFD,Original,ndcg@10,0.0454,20,15,0.3927
+open,human+llm,description only,SFD,Original,ndcg@20,0.0406,21,16,0.3912
+open,human+llm,description only,SFD,Original,recall@10,0.0382,18,12,0.3774
+open,human+llm,description only,SFD,Original,recall@100,0.1132,21,9,0.0294
+open,human+llm,description only,UFD,Original,ndcg@5,0.0092,19,14,0.8714
+open,human+llm,description only,UFD,Original,ndcg@10,0.0044,17,18,0.93
+open,human+llm,description only,UFD,Original,ndcg@20,-0.0134,19,16,0.7567
+open,human+llm,description only,UFD,Original,recall@10,-0.0241,12,16,0.526
+open,human+llm,description only,UFD,Original,recall@100,-0.0037,13,14,0.9311
+open,human+llm,title+description,Original+SFD,Original,ndcg@5,0.0606,21,13,0.2864
+open,human+llm,title+description,Original+SFD,Original,ndcg@10,0.0551,20,16,0.2699
+open,human+llm,title+description,Original+SFD,Original,ndcg@20,0.05,20,16,0.2718
+open,human+llm,title+description,Original+SFD,Original,recall@10,0.0193,16,14,0.7092
+open,human+llm,title+description,Original+SFD,Original,recall@100,0.085,18,8,0.0443
+open,human+llm,title+description,SFD,Original,ndcg@5,0.0309,18,16,0.6197
+open,human+llm,title+description,SFD,Original,ndcg@10,0.042,20,16,0.4413
+open,human+llm,title+description,SFD,Original,ndcg@20,0.0271,21,15,0.5771
+open,human+llm,title+description,SFD,Original,recall@10,0.0121,17,14,0.8254
+open,human+llm,title+description,SFD,Original,recall@100,0.0567,17,8,0.1947
+open,human+llm,title+description,UFD,Original,ndcg@5,0.0279,18,15,0.6109
+open,human+llm,title+description,UFD,Original,ndcg@10,0.0044,18,18,0.9167
+open,human+llm,title+description,UFD,Original,ndcg@20,-0.0097,18,18,0.8099
+open,human+llm,title+description,UFD,Original,recall@10,-0.0339,13,17,0.3658
+open,human+llm,title+description,UFD,Original,recall@100,-0.0063,10,12,0.8529
+open,llm,description only,Original+SFD,Original,ndcg@5,0.2363,17,5,0.0003
+open,llm,description only,Original+SFD,Original,ndcg@10,0.2757,21,4,0.0001
+open,llm,description only,Original+SFD,Original,ndcg@20,0.2574,22,3,0.0001
+open,llm,description only,Original+SFD,Original,recall@10,0.3086,20,3,0.0001
+open,llm,description only,Original+SFD,Original,recall@100,0.2181,16,1,0.0012
+open,llm,description only,SFD,Original,ndcg@5,0.2669,20,4,0.0002
+open,llm,description only,SFD,Original,ndcg@10,0.2982,22,3,0.0001
+open,llm,description only,SFD,Original,ndcg@20,0.269,22,3,0.0001
+open,llm,description only,SFD,Original,recall@10,0.312,20,3,0.0001
+open,llm,description only,SFD,Original,recall@100,0.2092,16,2,0.0015
+open,llm,description only,UFD,Original,ndcg@5,0.1355,14,7,0.0336
+open,llm,description only,UFD,Original,ndcg@10,0.1207,14,8,0.027
+open,llm,description only,UFD,Original,ndcg@20,0.0935,16,6,0.053
+open,llm,description only,UFD,Original,recall@10,0.0946,12,4,0.0665
+open,llm,description only,UFD,Original,recall@100,0.1061,10,5,0.0463
+open,llm,title+description,Original+SFD,Original,ndcg@5,0.2582,19,3,0.0002
+open,llm,title+description,Original+SFD,Original,ndcg@10,0.2787,23,2,0.0001
+open,llm,title+description,Original+SFD,Original,ndcg@20,0.2725,23,2,0.0001
+open,llm,title+description,Original+SFD,Original,recall@10,0.3033,21,2,0.0001
+open,llm,title+description,Original+SFD,Original,recall@100,0.1276,11,2,0.0248
+open,llm,title+description,SFD,Original,ndcg@5,0.2843,21,3,0.0001
+open,llm,title+description,SFD,Original,ndcg@10,0.3033,23,2,0.0001
+open,llm,title+description,SFD,Original,ndcg@20,0.2851,23,2,0.0001
+open,llm,title+description,SFD,Original,recall@10,0.312,22,2,0.0001
+open,llm,title+description,SFD,Original,recall@100,0.1186,11,2,0.0342
+open,llm,title+description,UFD,Original,ndcg@5,0.1482,13,8,0.0312
+open,llm,title+description,UFD,Original,ndcg@10,0.1132,15,7,0.0354
+open,llm,title+description,UFD,Original,ndcg@20,0.1162,15,7,0.0356
+open,llm,title+description,UFD,Original,recall@10,0.0845,13,4,0.0946
+open,llm,title+description,UFD,Original,recall@100,0.0413,9,7,0.3056
+pool,human,description only,Original+SFD,Original,ndcg@5,0.0535,21,12,0.1748
+pool,human,description only,Original+SFD,Original,ndcg@10,0.0427,21,13,0.1032
+pool,human,description only,Original+SFD,Original,ndcg@20,0.0388,19,16,0.1006
+pool,human,description only,Original+SFD,Original,recall@10,0.0299,11,5,0.1148
+pool,human,description only,Original+SFD,Original,recall@100,0.0,0,0,1.0
+pool,human,description only,SFD,Original,ndcg@5,0.0633,20,13,0.0672
+pool,human,description only,SFD,Original,ndcg@10,0.074,24,11,0.013
+pool,human,description only,SFD,Original,ndcg@20,0.0445,21,14,0.0783
+pool,human,description only,SFD,Original,recall@10,0.0626,14,5,0.0154
+pool,human,description only,SFD,Original,recall@100,0.0,0,0,1.0
+pool,human,description only,UFD,Original,ndcg@5,0.0606,18,13,0.0956
+pool,human,description only,UFD,Original,ndcg@10,0.0418,20,14,0.1087
+pool,human,description only,UFD,Original,ndcg@20,0.0379,22,12,0.0697
+pool,human,description only,UFD,Original,recall@10,0.0391,13,7,0.1172
+pool,human,description only,UFD,Original,recall@100,0.0,0,0,1.0
+pool,human,title+description,Original+SFD,Original,ndcg@5,0.03,17,16,0.4723
+pool,human,title+description,Original+SFD,Original,ndcg@10,0.0397,22,13,0.2208
+pool,human,title+description,Original+SFD,Original,ndcg@20,0.0363,18,17,0.1695
+pool,human,title+description,Original+SFD,Original,recall@10,0.0276,11,9,0.3307
+pool,human,title+description,Original+SFD,Original,recall@100,0.0,0,0,1.0
+pool,human,title+description,SFD,Original,ndcg@5,0.0238,16,17,0.5227
+pool,human,title+description,SFD,Original,ndcg@10,0.0552,24,11,0.1068
+pool,human,title+description,SFD,Original,ndcg@20,0.0342,19,16,0.2044
+pool,human,title+description,SFD,Original,recall@10,0.0452,13,8,0.1688
+pool,human,title+description,SFD,Original,recall@100,0.0,0,0,1.0
+pool,human,title+description,UFD,Original,ndcg@5,-0.0145,12,21,0.6358
+pool,human,title+description,UFD,Original,ndcg@10,0.0021,18,16,0.9265
+pool,human,title+description,UFD,Original,ndcg@20,0.0131,17,17,0.5391
+pool,human,title+description,UFD,Original,recall@10,0.0185,11,9,0.5149
+pool,human,title+description,UFD,Original,recall@100,0.0,0,0,1.0
+pool,llm,description only,Original+SFD,Original,ndcg@5,0.1971,13,8,0.0276
+pool,llm,description only,Original+SFD,Original,ndcg@10,0.175,15,7,0.0035
+pool,llm,description only,Original+SFD,Original,ndcg@20,0.1605,13,9,0.0131
+pool,llm,description only,Original+SFD,Original,recall@10,0.1454,10,2,0.004
+pool,llm,description only,Original+SFD,Original,recall@100,0.0,0,0,1.0
+pool,llm,description only,SFD,Original,ndcg@5,0.2685,16,5,0.0033
+pool,llm,description only,SFD,Original,ndcg@10,0.2288,15,7,0.0009
+pool,llm,description only,SFD,Original,ndcg@20,0.2108,15,7,0.0028
+pool,llm,description only,SFD,Original,recall@10,0.1677,11,3,0.0059
+pool,llm,description only,SFD,Original,recall@100,0.0,0,0,1.0
+pool,llm,description only,UFD,Original,ndcg@5,0.1291,13,6,0.0615
+pool,llm,description only,UFD,Original,ndcg@10,0.0895,15,6,0.0986
+pool,llm,description only,UFD,Original,ndcg@20,0.0791,14,8,0.1508
+pool,llm,description only,UFD,Original,recall@10,0.0671,9,4,0.3703
+pool,llm,description only,UFD,Original,recall@100,0.0,0,0,1.0
+pool,llm,title+description,Original+SFD,Original,ndcg@5,0.2191,15,5,0.0141
+pool,llm,title+description,Original+SFD,Original,ndcg@10,0.1766,15,7,0.0163
+pool,llm,title+description,Original+SFD,Original,ndcg@20,0.1817,16,6,0.0093
+pool,llm,title+description,Original+SFD,Original,recall@10,0.1433,8,4,0.0782
+pool,llm,title+description,Original+SFD,Original,recall@100,0.0,0,0,1.0
+pool,llm,title+description,SFD,Original,ndcg@5,0.2598,16,5,0.0024
+pool,llm,title+description,SFD,Original,ndcg@10,0.2125,16,6,0.0038
+pool,llm,title+description,SFD,Original,ndcg@20,0.2075,16,6,0.0048
+pool,llm,title+description,SFD,Original,recall@10,0.1592,9,2,0.0536
+pool,llm,title+description,SFD,Original,recall@100,0.0,0,0,1.0
+pool,llm,title+description,UFD,Original,ndcg@5,0.0444,9,7,0.4754
+pool,llm,title+description,UFD,Original,ndcg@10,0.0271,13,8,0.5734
+pool,llm,title+description,UFD,Original,ndcg@20,0.0482,12,10,0.3753
+pool,llm,title+description,UFD,Original,recall@10,0.0234,8,5,0.7805
+pool,llm,title+description,UFD,Original,recall@100,0.0,0,0,1.0

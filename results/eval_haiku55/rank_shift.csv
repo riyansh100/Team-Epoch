@@ -1,0 +1,5 @@
+group,pairs,Original,UFD,SFD,Original+SFD
+both relevant,107,0.466,0.398,0.359,0.369
+NTCIR-only relevant,262,0.485,0.492,0.502,0.504
+LLM-only relevant,11,0.47,0.482,0.238,0.217
+neither,315,0.525,0.542,0.555,0.551

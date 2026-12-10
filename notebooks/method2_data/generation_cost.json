@@ -1,0 +1,20 @@
+{
+ "claude-haiku-5-5": {
+  "tables": 437,
+  "median_seconds": 29.8,
+  "mean_seconds": 38.6,
+  "total_hours": 4.69,
+  "mean_calls": 5.0,
+  "api_equivalent_usd_total": 4.44,
+  "api_equivalent_usd_per_table": 0.0102
+ },
+ "claude-sonnet-5-5": {
+  "tables": 437,
+  "median_seconds": 33.5,
+  "mean_seconds": 41.0,
+  "total_hours": 4.98,
+  "mean_calls": 4.8,
+  "api_equivalent_usd_total": 77.52,
+  "api_equivalent_usd_per_table": 0.1774
+ }
+}
