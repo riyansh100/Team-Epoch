@@ -1,0 +1,150 @@
+{
+ "device": "cuda",
+ "gpu": "NVIDIA L4",
+ "precision": {
+  "embedders": "float16",
+  "rerankers": "float16"
+ },
+ "machine": "x86_64",
+ "processor": "x86_64",
+ "torch": "2.14.1+cu130",
+ "transformers": "5.24.1",
+ "sentence_transformers": "5.7.0",
+ "generator": "claude-haiku-5-5",
+ "created": "2026-12-10T01:47:38+00:00",
+ "embedders": {
+  "gte-large": {
+   "hf": "thenlper/gte-large",
+   "revision": "4bef63f39fcc5e2d6b0aae83089f307af4970164"
+  },
+  "bge-m3": {
+   "hf": "BAAI/bge-m3",
+   "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+  },
+  "Qwen3-Embedding-0.6B": {
+   "hf": "Qwen/Qwen3-Embedding-0.6B",
+   "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+  }
+ },
+ "rerankers": {
+  "bge-reranker-v2-m3": {
+   "hf": "BAAI/bge-reranker-v2-m3",
+   "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+  },
+  "Qwen3-Reranker-0.6B": {
+   "hf": "Qwen/Qwen3-Reranker-0.6B",
+   "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473"
+  }
+ },
+ "timing": {
+  "dense|gte-large|Original": {
+   "docs": 437,
+   "doc_seconds": 2.83,
+   "query_ms": 36.6
+  },
+  "dense|gte-large|UFD": {
+   "docs": 437,
+   "doc_seconds": 2.52,
+   "query_ms": 36.6
+  },
+  "dense|gte-large|SFD": {
+   "docs": 437,
+   "doc_seconds": 5.36,
+   "query_ms": 36.6
+  },
+  "dense|gte-large|Original+SFD": {
+   "docs": 437,
+   "doc_seconds": 5.64,
+   "query_ms": 36.6
+  },
+  "dense|gte-large|Original+schema": {
+   "docs": 437,
+   "doc_seconds": 3.78,
+   "query_ms": 36.6
+  },
+  "dense|bge-m3|Original": {
+   "docs": 437,
+   "doc_seconds": 4.09,
+   "query_ms": 6.8
+  },
+  "dense|bge-m3|UFD": {
+   "docs": 437,
+   "doc_seconds": 2.5,
+   "query_ms": 6.8
+  },
+  "dense|bge-m3|SFD": {
+   "docs": 437,
+   "doc_seconds": 19.81,
+   "query_ms": 6.8
+  },
+  "dense|bge-m3|Original+SFD": {
+   "docs": 437,
+   "doc_seconds": 25.1,
+   "query_ms": 6.8
+  },
+  "dense|bge-m3|Original+schema": {
+   "docs": 437,
+   "doc_seconds": 7.73,
+   "query_ms": 6.8
+  },
+  "dense|Qwen3-Embedding-0.6B|Original": {
+   "docs": 437,
+   "doc_seconds": 9.44,
+   "query_ms": 16.7
+  },
+  "dense|Qwen3-Embedding-0.6B|UFD": {
+   "docs": 437,
+   "doc_seconds": 5.51,
+   "query_ms": 16.7
+  },
+  "dense|Qwen3-Embedding-0.6B|SFD": {
+   "docs": 437,
+   "doc_seconds": 41.2,
+   "query_ms": 16.7
+  },
+  "dense|Qwen3-Embedding-0.6B|Original+SFD": {
+   "docs": 437,
+   "doc_seconds": 52.04,
+   "query_ms": 16.7
+  },
+  "dense|Qwen3-Embedding-0.6B|Original+schema": {
+   "docs": 437,
+   "doc_seconds": 25.03,
+   "query_ms": 16.7
+  },
+  "hyde|query": {
+   "query_ms": 30.5
+  },
+  "guess|query": {
+   "query_ms": 30.5
+  },
+  "columns|index": {
+   "columns": 8552,
+   "doc_seconds": 15.79
+  },
+  "rerank|bge-reranker-v2-m3|Original": {
+   "pairs": 1372,
+   "seconds": 38.31
+  },
+  "rerank|bge-reranker-v2-m3|Original+SFD": {
+   "pairs": 1400,
+   "seconds": 263.75
+  },
+  "rerank|bge-reranker-v2-m3|Original+schema": {
+   "pairs": 1376,
+   "seconds": 80.79
+  },
+  "rerank|Qwen3-Reranker-0.6B|Original": {
+   "pairs": 1372,
+   "seconds": 27.31
+  },
+  "rerank|Qwen3-Reranker-0.6B|Original+SFD": {
+   "pairs": 1400,
+   "seconds": 141.37
+  },
+  "rerank|Qwen3-Reranker-0.6B|Original+schema": {
+   "pairs": 1376,
+   "seconds": 52.12
+  }
+ }
+}
