@@ -1,0 +1,5 @@
+condition,n_queries,n_pairs,ndcg@5,ndcg@10,hn_top1,hn_above_pos,pair_acc,tokens_per_query,queries_with_expansion,expansion_requests,fallbacks
+a_bm25,18,45,0.6938,0.7634,0.0,0.0556,0.7778,0,0,0,0
+static_L2,18,45,0.9107,0.9137,0.0,0.0556,0.9111,6260,0,0,0
+progressive,18,45,0.8851,0.9047,0.0,0.0,0.7556,2915,0,0,0
+progressive_explore,18,45,0.9058,0.9051,0.0,0.0,0.8222,3039,0,0,0

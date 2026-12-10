@@ -176,3 +176,32 @@ def test_cache_replays_without_calling(tmp_path):
     llm = make_llm([], db)  # would raise StopIteration if called
     res = RerankAgent(llm, "m").run("q", ["x"], LEVELS, "static_L2")
     assert res.usage["cached_calls"] == 1 and llm.stats["api_calls"] == 0
+
+
+def test_hardneg_metrics_follow_ranks():
+    from agentic.run_hardneg import hardneg_metrics
+
+    grades = {"p1": 2, "p2": 1, "n1": 0, "n2": 0, "x": 0}
+    pairs = [("p1", "n1", "time"), ("p2", "n2", "attributes")]
+    # n1 is ranked first: hard negative on top, above the best relevant; pair (p1, n1) wrong, (p2, n2) right
+    m, per_pair = hardneg_metrics(["n1", "p1", "p2", "x", "n2"], grades, pairs)
+    assert m == {"hn_top1": 1.0, "hn_above_pos": 1.0, "pair_acc": 0.5}
+    assert [p["correct"] for p in per_pair] == [0.0, 1.0]
+    assert [p["diff_type"] for p in per_pair] == ["time", "attributes"]
+
+    m, _ = hardneg_metrics(["p1", "x", "n1", "p2", "n2"], grades, pairs)
+    assert m == {"hn_top1": 0.0, "hn_above_pos": 0.0, "pair_acc": 1.0}
+
+
+def test_read_hardneg_bench(tmp_path):
+    from agentic.run_hardneg import read_bench
+
+    (tmp_path / "queries.tsv").write_text("q1\tbirths by month\n", encoding="utf-8")
+    (tmp_path / "qrels.tsv").write_text("q1\ta\t2\nq1\tb\t0\n", encoding="utf-8")
+    (tmp_path / "pools.json").write_text('{"q1": ["b", "a"]}', encoding="utf-8")
+    (tmp_path / "hardnegs.csv").write_text("qid,pos_doc,neg_doc,diff_type\nq1,a,b,time\n", encoding="utf-8")
+    queries, qrels, pools, pairs = read_bench(tmp_path)
+    assert queries == {"q1": "births by month"}
+    assert qrels == {"q1": {"a": 2, "b": 0}}
+    assert pools == {"q1": ["b", "a"]}
+    assert pairs == {"q1": [("a", "b", "time")]}
