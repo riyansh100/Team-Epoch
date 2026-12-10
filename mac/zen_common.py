@@ -339,7 +339,7 @@ def cap_cells(sample_csv: str, max_chars: int) -> tuple[str, int]:
     model's context. Returns the sample unchanged (same string) when no cell is that long."""
     if max_chars <= 0 or max((len(line) for line in sample_csv.splitlines()), default=0) <= max_chars:
         return sample_csv, 0
-    csv.field_size_limit(sys.maxsize)
+    csv.field_size_limit(min(sys.maxsize, 2**31 - 1))  # C long is 32-bit on Windows
     rows = list(csv.reader(io.StringIO(sample_csv)))
     n = 0
     for row in rows:

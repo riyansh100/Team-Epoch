@@ -1,0 +1,5 @@
+retriever,variant,ndcg@5,ndcg@10,hn_top1,hn_above_pos,pair_acc
+BM25,Original,0.7434,0.7824,0.0755,0.0755,0.6767
+BM25,Original+cols,0.7749,0.7947,0.0189,0.0189,0.6983
+BM25,SFD,0.7684,0.8171,0.0943,0.0943,0.6897
+BM25,UFD,0.7308,0.7606,0.1132,0.1132,0.681
