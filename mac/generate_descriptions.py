@@ -143,7 +143,7 @@ def main() -> int:
             print(f"model {args.model}: free={zc.is_free(model_info)} api={model_info.get('recommended_api')} "
                   f"temperature={zc.supports_temperature(model_info)}")
             if not zc.chat_compatible(model_info):
-                print("ERROR: this model is not served on chat-completions; pick another (see zen_smoke_test.py).")
+                print("ERROR: this model is not served on chat-completions; pick another.")
                 return zc.EXIT_MODEL
     except _SkipModels:
         pass

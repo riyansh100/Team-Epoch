@@ -181,31 +181,6 @@ def mac(script, *args, key="test-key", base=MOCK_URL, timeout=300):
                           timeout=timeout)
 
 
-@pytest.mark.parametrize("args,key,code", [
-    ([], "test-key", 0),
-    (["--skip-autoddg"], None, 2),
-    (["--skip-autoddg"], "wrong-key", 2),
-    (["--model", "no-such-model"], "test-key", 3),
-    (["--model", "mock-messages-free"], "test-key", 3),
-    (["--model", "mock-notemp-free", "--temperature", "send", "--skip-autoddg"], "test-key", 5),
-    (["--model", "mock-notemp-free"], "test-key", 0),
-])
-def test_smoke_test_exit_codes(mock, nb01_first, args, key, code):
-    reset()
-    tables = nb01_first["work"] / "intermediate" / "tables.jsonl"
-    r = mac("zen_smoke_test.py", "--tables", str(tables), *args, key=key)
-    assert r.returncode == code, r.stdout[-3000:] + r.stderr[-2000:]
-    if code == 0:
-        assert "OK:" in r.stdout and "--- SFD" in r.stdout and "TOTAL" in r.stdout
-
-
-def test_smoke_test_bundled_example(mock):
-    reset()
-    r = mac("zen_smoke_test.py")
-    assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-2000:]
-    assert "Renal" in r.stdout or "built-in" in r.stdout
-
-
 @pytest.fixture(scope="session")
 def generated(mock, nb01_first, tmp_path_factory):
     d = tmp_path_factory.mktemp("gen")

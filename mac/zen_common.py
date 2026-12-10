@@ -1,4 +1,4 @@
-"""Shared code for the Mac-side LLM scripts (zen_smoke_test.py, generate_descriptions.py).
+"""Shared code for the Mac-side LLM script generate_descriptions.py.
 
 * Zen model listing (`GET /models`), free-model detection, capability checks
 * `CachingLLMClient`: an `autoddg.llm.base.LLMClient` that wraps an `openai.OpenAI` client with an SQLite completion

@@ -1,0 +1,179 @@
+%% Team-Epoch final report: skeleton (section titles only; each owner fills in their own part).
+%% Built from ACM's acmmanuscript.tex sample (renamed, as its licence asks).
+%% Compile on Overleaf (acmart is included) or with: latexmk -pdf main.tex
+%% Drop the `review' option for the final version (it adds line numbers).
+\documentclass[manuscript,screen,review]{acmart}
+
+%% Course report: no ACM rights block, conference line or reference box.
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference{}{}{}
+
+\begin{document}
+
+%% TODO: final title
+\title{Dataset Description Generation}
+
+\author{Riyansh Sachdev}
+\email{rs10248@nyu.edu}
+\author{Prateek Saxena}
+\email{ps5838@nyu.edu}
+\author{Yu-Fei Shih}
+\email{ys7237@nyu.edu}
+\author{Zachary Wang}
+\email{zw5361@nyu.edu}
+\affiliation{%
+  \institution{New York University}
+  \city{New York}
+  \state{NY}
+  \country{USA}}
+
+\renewcommand{\shortauthors}{Sachdev, Saxena, Shih, and Wang}
+
+\begin{abstract}
+  % TODO
+\end{abstract}
+
+%% TODO: keywords (comma-separated)
+\keywords{}
+
+\maketitle
+
+%% ===========================================================================
+\section{Introduction}
+% TODO: motivation, research questions (RQ1--RQ4 from the proposal), contributions
+
+%% ===========================================================================
+\section{Problem Formulation}
+
+\subsection{Dataset Search}
+% TODO
+
+\subsection{Dataset Descriptions}
+% TODO
+
+\subsection{Evaluation}
+% TODO
+
+%% ===========================================================================
+\section{Related Work}
+
+\subsection{Dataset Search and Benchmarks}
+% TODO
+
+\subsection{Dataset Description Generation}
+% TODO
+
+\subsection{Dense Retrieval and Reranking}
+% TODO
+
+\subsection{LLMs as Relevance Assessors}
+% TODO
+
+\subsection{LLM Agents for Search}
+% TODO
+
+%% ===========================================================================
+\section{Methods, Architecture, and Design}
+
+\subsection{Overview}
+% TODO
+
+%% --- Owner: Yu-Fei Shih (branch ntcir-ddg-pipeline) ---
+\subsection{Benchmark Construction: NTCIR-DDG}
+% TODO
+
+\subsubsection{Query and Dataset Selection}
+% TODO
+
+\subsubsection{Relevance Labels and Pools}
+% TODO
+
+\subsection{Description Generation: UFD and SFD}
+% TODO
+
+\subsection{Modern Retrieval}
+% TODO
+
+\subsubsection{Lexical Baseline}
+% TODO
+
+\subsubsection{Dense and Hybrid Retrieval}
+% TODO
+
+\subsubsection{Neural Reranking}
+% TODO
+
+\subsubsection{Table-Aware Variants}
+% TODO
+
+%% --- Owner: TBD ---
+\subsection{Multi-Level Descriptions}
+% TODO
+
+%% --- Owner: Zachary Wang (branch direction3-hardneg) ---
+\subsection{Hard-Negative Evaluation}
+% TODO
+
+%% --- Owner: Prateek Saxena (branch method4-agentic) ---
+\subsection{Agentic Search with Progressive Disclosure}
+% TODO
+
+%% ===========================================================================
+\section{Results}
+
+\subsection{Experimental Setup}
+% TODO
+
+%% --- Owner: Yu-Fei Shih ---
+\subsection{Reproducing AutoDDG}
+% TODO
+
+\subsection{Modern Retrieval}
+% TODO
+
+%% --- Owner: TBD ---
+\subsection{Multi-Level Descriptions}
+% TODO
+
+%% --- Owner: Zachary Wang ---
+\subsection{Hard-Negative Evaluation}
+% TODO
+
+%% --- Owner: Prateek Saxena ---
+\subsection{Agentic Search}
+% TODO
+
+%% ===========================================================================
+\section{Discussion and Limitations}
+% TODO
+
+\section{Conclusion and Future Work}
+% TODO
+
+%% ===========================================================================
+\section{Author Contributions}
+\begin{itemize}
+  \item \textbf{Riyansh Sachdev}: % TODO
+  \item \textbf{Prateek Saxena}: % TODO
+  \item \textbf{Yu-Fei Shih}: % TODO
+  \item \textbf{Zachary Wang}: % TODO
+\end{itemize}
+
+\section{Reproducibility}
+Code, data and notebooks: \url{https://github.com/riyansh100/Team-Epoch}
+% TODO: which branch / notebook reproduces each result
+
+%% ===========================================================================
+%% TODO: remove \nocite{*} once the text cites its references.
+\nocite{*}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+%% Optional appendix (e.g. prompts).
+% \appendix
+% \section{Prompts}
+
+\end{document}
+\endinput
