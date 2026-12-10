@@ -11,10 +11,11 @@
 - **Colab:** click the badge, then *Runtime → Run all*. The first cell clones this repo (branch `ntcir-ddg-pipeline`) and AutoDDG at the pinned commit `f286ac6`, and installs AutoDDG.
 - **Locally:** from a clone of this branch, `pip install -r requirements-mac.txt matplotlib jupyter`, then open the notebook.
 
-**Detail notebooks**, linked from the walkthrough section they expand. Both run with *Run all* on a free Colab CPU:
+**Detail notebooks**, linked from the walkthrough section they expand. All run with *Run all* on a free Colab CPU:
 
 - [`notebooks/01_build_ntcir_ddg.ipynb`](notebooks/01_build_ntcir_ddg.ipynb) ([Colab](https://colab.research.google.com/github/riyansh100/Team-Epoch/blob/ntcir-ddg-pipeline/notebooks/01_build_ntcir_ddg.ipynb)): how NTCIR-DDG was built, from the raw NTCIR collection to one profiled record per table. By default it runs the query and dataset selection in a few minutes and skips the heavy part (streaming a 478 GB archive and profiling every table: hours and several GB of disk; we ran it as 4 parallel shards). Its statistics then read the finished tables. Ask us for a link to our `ntcir_ddg_intermediate.zip` if you want the full records.
 - [`notebooks/02_eval_retrieval.ipynb`](notebooks/02_eval_retrieval.ipynb) ([Colab](https://colab.research.google.com/github/riyansh100/Team-Epoch/blob/ntcir-ddg-pipeline/notebooks/02_eval_retrieval.ipynb)): the paper's BM25 setting in detail: which fields are indexed, NDCG@5–20 curves, and the change for every query.
+- [`notebooks/04_descriptions_and_labels.ipynb`](notebooks/04_descriptions_and_labels.ipynb) ([Colab](https://colab.research.google.com/github/riyansh100/Team-Epoch/blob/ntcir-ddg-pipeline/notebooks/04_descriptions_and_labels.ipynb)): the exact prompts behind `descriptions.jsonl` (AutoDDG's four calls) and `llm_labels.csv` (our labelling prompt), one real exchange each, and which files to use for an improvement.
 
 ## Then: Method 2, modern retrieval
 

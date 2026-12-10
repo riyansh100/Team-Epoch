@@ -14,7 +14,9 @@ See the [main README](../README.md) for file links, the difference between human
 
 Grades: **0 = not relevant, 1 = partially relevant, 2 = highly relevant**. UFD is a user-focused description; SFD is a search-focused description (the AutoDDG paper's terms). Generated text is preserved from the latest successful complete attempt for each dataset and model.
 
-`extra/` contains optional DSEBench human labels, the labelling prompt, and its licence.
+`extra/` contains optional DSEBench human labels, the labelling prompt, and its licence. The prompts behind
+`descriptions.jsonl` and `llm_labels.csv`, with one real exchange each, are shown in
+[`notebooks/04_descriptions_and_labels.ipynb`](../notebooks/04_descriptions_and_labels.ipynb).
 
 `datasets.csv` columns: `doc_id`, `title`, `description`, `publisher`, `url` (Data.gov page), `license`,
 `attribution`, `table_url` (the CSV file we used), `n_rows`, `n_cols`, `table_header` (the table's column names, as a

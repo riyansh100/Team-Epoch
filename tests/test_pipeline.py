@@ -431,3 +431,14 @@ def test_sharded_archive_pass(fixture_dir, tmp_path, decompressor):
     assert final[ids["htmlpage"]]["error"].startswith("html") and final[ids["empty"]]["error"].startswith("empty")
     assert final[ids["large"]]["n_rows"] == 12000 and final[ids["multi"]]["n_rows"] == 10
     assert len(ok) == len(final) - 3
+
+
+# ------------------------------------------------------------------------------------------------ notebook 04
+def test_nb04_prompts_from_repo_data(tmp_path):
+    """Notebook 04 runs from the repo's data alone and shows AutoDDG's and our prompts with recorded answers."""
+    out = run_notebook("04_descriptions_and_labels.ipynb", tmp_path / "nb04.ipynb", {})
+    assert "37 queries · 437 datasets · 874 descriptions · 16,169 LLM labels" in out
+    for step in ("SEMANTIC", "TOPIC", "UFD", "SFD"):
+        assert f": {step} (claude-haiku-5-5)" in out
+    assert "Target length: approximately 100 words." in out
+    assert "You are an expert relevance assessor" in out and "### D9" in out and '"Q01": 2' in out
